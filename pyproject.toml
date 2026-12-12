@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "battery-lab"
+version = "1.0.0"
+description = "A battery pack, a BMS and a charger on one CAN bus, and the suite that holds them to the datasheet"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["python-can>=4.4", "cantools>=40"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-timeout>=2.3", "hypothesis>=6.100", "allure-pytest>=2.13", "ruff>=0.6", "mypy>=1.11"]
+pages = ["playwright>=1.45"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-ra --strict-markers --timeout=120"
+markers = [
+  "once: behaviour that does not depend on the link, so it runs in the memory pass only",
+  "pages: browser tests of the visual page",
+  "bench: needs a real CAN adapter on the machine",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PT", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E501"]
+"tests/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+disallow_untyped_calls = false
+mypy_path = ["src", "tests", "scripts"]
+explicit_package_bases = true
+files = ["src", "tests", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["can.*", "cantools.*", "allure.*", "playwright.*", "hypothesis.*"]
+ignore_missing_imports = true
