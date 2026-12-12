@@ -1,0 +1,52 @@
+VERSION "battery-can-testing 1.0"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+	BA_DEF_SGTYPE_
+
+BS_:
+
+BU_: BMS CONSUMER
+
+BO_ 849 BMS_Limits: 8 BMS
+ SG_ ChargeVoltageLimit : 0|16@1+ (0.1,0) [0|1000] "V" CONSUMER
+ SG_ ChargeCurrentLimit : 16|16@1- (0.1,0) [-500|500] "A" CONSUMER
+ SG_ DischargeCurrentLimit : 32|16@1- (0.1,0) [-500|500] "A" CONSUMER
+ SG_ DischargeVoltageLimit : 48|16@1+ (0.1,0) [0|1000] "V" CONSUMER
+
+BO_ 853 BMS_Soc: 8 BMS
+ SG_ StateOfCharge : 0|16@1+ (1,0) [0|100] "%" CONSUMER
+ SG_ StateOfHealth : 16|16@1+ (1,0) [0|100] "%" CONSUMER
+
+BO_ 854 BMS_Measurements: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.01,0) [0|650] "V" CONSUMER
+ SG_ PackCurrent : 16|16@1- (0.1,0) [-500|500] "A" CONSUMER
+ SG_ PackTemperature : 32|16@1- (0.1,0) [-50|100] "degC" CONSUMER
+
+BO_ 857 BMS_Alarms: 8 BMS
+ SG_ AlarmFlags : 7|16@0+ (1,0) [0|65535] "" CONSUMER
+ SG_ WarningFlags : 23|16@0+ (1,0) [0|65535] "" CONSUMER
+ SG_ ContactorClosed : 39|1@0+ (1,0) [0|1] "" CONSUMER
+
+BO_ 883 BMS_CellDetail: 8 BMS
+ SG_ MinCellVoltage : 0|16@1+ (0.001,0) [0|5] "V" CONSUMER
+ SG_ MaxCellVoltage : 16|16@1+ (0.001,0) [0|5] "V" CONSUMER
+ SG_ MinCellTemperature : 32|16@1+ (1,-273) [-273|200] "degC" CONSUMER
+ SG_ MaxCellTemperature : 48|16@1+ (1,-273) [-273|200] "degC" CONSUMER
+
+BO_ 773 CONSUMER_Status: 8 CONSUMER
+ SG_ RequestedCurrent : 7|16@0- (0.1,0) [-500|500] "A" BMS
+ SG_ ActualCurrent : 23|16@0- (0.1,0) [-500|500] "A" BMS
+ SG_ LimitsHeardAgeMs : 39|16@0+ (1,0) [0|65535] "ms" BMS
+
+CM_ BO_ 849 "What the pack will accept and give. Victron's CAN-bus BMS protocol puts these at 0x351.";
+CM_ BO_ 857 "Deliberately big-endian (Motorola): byte order is the mistake that is made once and found never.";
+CM_ BO_ 773 "What the consumer says it is doing, and how old the limits it is obeying are.";
+CM_ SG_ 849 ChargeCurrentLimit "Zero means stop charging. It does not mean 'no limit known'.";
+CM_ SG_ 883 MinCellTemperature "Kelvin minus 273, as a lot of real packs send it.";
