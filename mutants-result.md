@@ -1,10 +1,10 @@
 # Mutation check
 
-**37/37 planted bugs caught.** Control runs without a planted bug: FAILED.
+**37/37 planted bugs caught.** Control runs without a planted bug: passed.
 
 | Id | File | Planted bug | Result | Tests that failed |
 | --- | --- | --- | --- | --- |
-| BM01 | `src/battery_lab/bms.py` | Charging stops at the hard ceiling instead of a margin below it, so the overshoot lands on the cell | caught | 3 |
+| BM01 | `src/battery_lab/bms.py` | Charging stops at the hard ceiling instead of a margin below it, so the overshoot lands on the cell | caught | 2 |
 | BM02 | `src/battery_lab/bms.py` | A frozen pack is charged anyway, which is how lithium plates onto an anode | caught | 5 |
 | BM03 | `src/battery_lab/bms.py` | The warmest cell decides whether it is too cold, so the coldest one is charged while frozen | caught | 2 |
 | BM04 | `src/battery_lab/bms.py` | Tapering never starts, so full current runs until the cell is full and then stops dead | caught | 12 |
@@ -14,7 +14,7 @@
 | BM08 | `src/battery_lab/bms.py` | The discharge taper aims at the hard floor again, undoing finding BC-2 | caught | 2 |
 | BM09 | `src/battery_lab/bms.py` | Discharge tapering starts 300 mV too late, so the pack is pulled hard until it is nearly flat | caught | 1 |
 | BM10 | `src/battery_lab/bms.py` | A cell below the empty line publishes a negative discharge limit, which means whatever the reader guesses | caught | 1 |
-| BM11 | `src/battery_lab/bms.py` | The published charge voltage is the hard ceiling times sixteen, so a CV charger sits on the limit | caught | 1 |
+| BM11 | `src/battery_lab/bms.py` | The published charge voltage is the hard ceiling times sixteen, so a CV charger sits on the limit | caught | 2 |
 | BM12 | `src/battery_lab/bms.py` | A measurement from any time at all is treated as current, so a dead sensor reads as a healthy pack | caught | 3 |
 | BM13 | `src/battery_lab/bms.py` | Only charging counts as over-current, so a short circuit on the load side is not a fault | caught | 1 |
 | BM14 | `src/battery_lab/bms.py` | A fault never latches the first time, so the contactor stays closed through it | caught | 17 |

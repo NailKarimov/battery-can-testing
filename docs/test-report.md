@@ -134,6 +134,22 @@ sat on a branch that the early return above it had already made impossible. Thos
 the dead clamps were removed, leaving one clamp on the path that is genuinely reachable (a cell below the empty
 line), and the mutants were re-pointed at it.
 
+### The control run that went red
+
+Worth recording because it is the failure mode of mutation testing itself. One full run reported
+37 of 37 caught with the control run failing, and a result like that is worse than no result: when
+the suite fails without a planted bug, every mutant looks caught.
+
+The cause was not a bug in the code. Hypothesis fails an example that takes longer than its
+deadline, and the mutation check runs several copies of the whole suite at once on two cores, where
+a property example can easily take a quarter of a second. The suite was green on an idle machine
+and red under its own load.
+
+The fix is one line in `tests/conftest.py`: a Hypothesis profile with no deadline, because these
+properties are about values and not about speed. The script's exit code already treats a failed
+control as a failure; what was missing was a reason to read it, which is why the control line is
+now printed first and recorded in `evidence/mutants.json`.
+
 ## 4. Deviations from the plan
 
 - **CAN FD is not tested**, as section 3 of the plan says. It would change the frame size and nothing in the law.

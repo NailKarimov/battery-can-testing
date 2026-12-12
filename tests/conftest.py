@@ -25,6 +25,7 @@ from typing import Protocol
 
 import allure
 import pytest
+from hypothesis import HealthCheck, settings
 from support.can_tools import vcan_is_up
 from support.evidence import RECORDER, TestRecord
 
@@ -32,6 +33,14 @@ from battery_lab import __version__
 from battery_lab.bms import Settings
 from battery_lab.run import Rig, Trace
 from battery_lab.scenarios import BY_ID, Scenario
+
+# Hypothesis measures how long an example takes and fails one that is slower than its deadline.
+# That is a sensible default for a library and the wrong one here: these properties are about
+# values, not speed, and the mutation check runs several copies of the whole suite at once on two
+# cores, where a single example can easily take a quarter of a second. A deadline left on turned a
+# control run red once, which is worse than useless - it makes every mutant look caught.
+settings.register_profile("project", deadline=None, suppress_health_check=[HealthCheck.too_slow])
+settings.load_profile("project")
 
 LINK = os.getenv("LINK", "memory")
 ROOT = Path(__file__).resolve().parent.parent
