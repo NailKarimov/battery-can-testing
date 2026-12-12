@@ -12,18 +12,20 @@ the other end of the CAN bus, the frame layer between them and the diagnostic se
 
 ## 2. Results
 
-| Pass                          | Collected | Run here | Passed | Failed | Skipped here |
-| ------------------------------- | ----------: | ---------: | -------: | -------: | -------------: |
-| `LINK=memory` (in-memory bus)   |        98 |       98 |     97 |      0 |            1 |
-| `LINK=virtual` (python-can)     |        98 |        7 |      7 |      0 |           91 |
-| `LINK=vcan` (SocketCAN)         |        98 |        7 |      — |      — |           91 |
-| Browser tests of the page       |        31 |       31 |     31 |      0 |            0 |
+Measured in CI, where the runner brings up a real `vcan0` in its kernel first
+([run](https://github.com/NailKarimov/battery-can-testing/actions)):
+
+| Pass                            | Collected | Run | Passed | Failed | Skipped |
+| --------------------------------- | ----------: | ----: | -------: | -------: | --------: |
+| `LINK=memory` (in-memory bus)   |        98 |  98 |     98 |      0 |       0 |
+| `LINK=virtual` (python-can)     |        98 |   7 |      7 |      0 |      91 |
+| `LINK=vcan` (SocketCAN `vcan0`) |        98 |   7 |      7 |      0 |      91 |
+| Browser tests of the page       |        31 |  31 |     31 |      0 |       0 |
 
 Ninety-one tests skip outside the memory pass on purpose: they are about the law, and a cell does not care which
-cable its limit came down. The seven that are about the wire run everywhere. The one skip in the memory pass is
-the SocketCAN test on a machine with no `vcan0` interface; its skip message names the two commands that create
-one. The `vcan` column is empty because this machine has no CAN interface in its kernel; CI brings one up with
-`ip link add dev vcan0 type vcan` and runs that pass for real.
+cable its limit came down. The seven that are about the wire run everywhere. On a developer machine with no CAN
+interface in its kernel the memory pass is 97 passed and 1 skipped, and the skip message names the two commands
+that create one.
 
 Beyond pytest:
 
