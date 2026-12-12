@@ -174,6 +174,12 @@
   // ---- test titles and the rest of the Russian --------------------------------------------------------
 
   var RU = window.RU_DATA || { tests: {}, steps: [], mutants: {}, suites: {}, areas: {} };
+  // Exact text first, then as a pattern. Most step texts are plain sentences, and a few of them
+  // contain brackets that would otherwise be read as a regular expression group.
+  var stepExact = {};
+  (RU.steps || []).forEach(function (pair) {
+    stepExact[pair[0]] = pair[1];
+  });
   var stepPatterns = (RU.steps || []).map(function (pair) {
     return [new RegExp('^' + pair[0] + '$'), pair[1]];
   });
@@ -182,6 +188,7 @@
   };
   App.stepText = function (text) {
     if (App.lang !== 'ru') return text;
+    if (stepExact[text]) return stepExact[text];
     for (var i = 0; i < stepPatterns.length; i++) {
       if (stepPatterns[i][0].test(text)) return text.replace(stepPatterns[i][0], stepPatterns[i][1]);
     }

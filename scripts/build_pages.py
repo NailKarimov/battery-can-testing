@@ -404,13 +404,15 @@ def check_translations(run: dict[str, Any], mutants: dict[str, Any]) -> list[str
             missing.append(f"test: {test['name']}")
         if test["suite"] not in ru["suites"]:
             missing.append(f"suite: {test['suite']}")
+    exact = {pair[0] for pair in ru["steps"]}
     patterns = [pair[0] for pair in ru["steps"]]
     for test in run["tests"]:
         for step in test.get("steps", []):
-            if step["text"] and not any(re.fullmatch(pattern, step["text"]) for pattern in patterns):
+            known = step["text"] in exact or any(re.fullmatch(pattern, step["text"]) for pattern in patterns)
+            if step["text"] and not known:
                 missing.append(f"step: {step['text']}")
             for note in step.get("notes", []):
-                if not any(re.fullmatch(pattern, note[0]) for pattern in patterns):
+                if note[0] not in exact and not any(re.fullmatch(pattern, note[0]) for pattern in patterns):
                     missing.append(f"note: {note[0]}")
     for mutant in mutants["mutants"]:
         if mutant["id"] not in ru["mutants"]:

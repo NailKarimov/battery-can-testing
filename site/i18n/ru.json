@@ -183,7 +183,8 @@
     "test_the_diagnostic_server_answers_anything_without_falling_over": "Любые байты получают положительный ответ или отрицательный с кодом — но не исключение",
     "test_the_memory_link_and_python_can_agree_decision_for_decision": "Проигранный через собственную шину python-can, тот же заряд даёт те же числа",
     "test_python_can_really_carries_the_bytes_we_think_it_does": "Что уходит в python-can, то и возвращается — байт в байт и с целым идентификатором",
-    "test_a_real_socketcan_interface_carries_the_same_charge": "На интерфейсе vcan ядра кадры настоящие, а результат тот же"
+    "test_a_real_socketcan_interface_carries_the_same_charge": "На интерфейсе vcan ядра кадры настоящие, а результат тот же",
+    "test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing": "В ста милливольтах ниже линии «пуста» лимит разряда равен нулю, а не отрицательному числу"
   },
   "steps": [
     [
@@ -957,6 +958,18 @@
     [
       "zero discharge at",
       "ноль разряда на"
+    ],
+    [
+      "a cell below the empty line but above the hard floor",
+      "ячейка ниже линии «пуста», но выше жёсткого предела"
+    ],
+    [
+      "nothing is offered, and nothing is not a negative number",
+      "не предлагается ничего, и «ничего» — это не отрицательное число"
+    ],
+    [
+      "the same at the hard floor itself, where the contactor opens instead",
+      "то же на самом жёстком пределе, где вместо этого размыкается контактор"
     ]
   ]
 }

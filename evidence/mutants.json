@@ -1,0 +1,1412 @@
+{
+ "meta": {
+  "finished": "2026-12-12T08:17:26Z",
+  "commit": "",
+  "total": 37,
+  "caught": 37,
+  "control": false,
+  "seconds": 833
+ },
+ "mutants": [
+  {
+   "id": "BM01",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "Charging stops at the hard ceiling instead of a margin below it, so the overshoot lands on the cell",
+   "link": "memory",
+   "old": "        if reading.cell_max_v >= s.cell_full_v:\n            return 0.0, flags | FLAG_CELL_HIGH | FLAG_CHARGE_TAPER, \"a cell is full\"",
+   "new": "        if reading.cell_max_v >= s.cell_max_v:\n            return 0.0, flags | FLAG_CELL_HIGH | FLAG_CHARGE_TAPER, \"a cell is full\"",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_limits.py::test_a_cell_at_the_full_line_ends_the_charge_but_not_the_discharge",
+     "name": "test_a_cell_at_the_full_line_ends_the_charge_but_not_the_discharge",
+     "title": "A full pack may still be emptied: full is a reason to stop charging, not to stop working.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_robustness.py::test_a_published_limit_is_never_outside_what_the_pack_is_rated_for",
+     "name": "test_a_published_limit_is_never_outside_what_the_pack_is_rated_for",
+     "title": "Whatever the sensors say, the two limits are between zero and the pack's rating.",
+     "suite": "test_robustness"
+    },
+    {
+     "id": "tests/test_robustness.py::test_a_cell_at_or_past_the_full_line_is_never_offered_charge",
+     "name": "test_a_cell_at_or_past_the_full_line_is_never_offered_charge",
+     "title": "There is no reading, however strange the rest of it, that charges a cell which is already full.",
+     "suite": "test_robustness"
+    }
+   ],
+   "killer_count": 3,
+   "seconds": 44.8
+  },
+  {
+   "id": "BM02",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "A frozen pack is charged anyway, which is how lithium plates onto an anode",
+   "link": "memory",
+   "old": "        if reading.min_temp_c < s.temp_min_charge_c:",
+   "new": "        if reading.min_temp_c < -20.0:",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_limits.py::test_a_cold_pack_is_not_charged_at_all[-0.1]",
+     "name": "test_a_cold_pack_is_not_charged_at_all",
+     "title": "Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_a_cold_pack_is_not_charged_at_all[-5.0]",
+     "name": "test_a_cold_pack_is_not_charged_at_all",
+     "title": "Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_a_cold_pack_is_not_charged_at_all[-20.0]",
+     "name": "test_a_cold_pack_is_not_charged_at_all",
+     "title": "Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_pack_below_freezing_is_offered_nothing_until_it_thaws",
+     "name": "test_a_pack_below_freezing_is_offered_nothing_until_it_thaws",
+     "title": "Lithium iron phosphate is not charged below zero, and the limit says zero until it is warm.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_robustness.py::test_a_pack_below_freezing_is_never_offered_charge",
+     "name": "test_a_pack_below_freezing_is_never_offered_charge",
+     "title": "Cold is an absolute rule, not a derating: below zero the answer is zero.",
+     "suite": "test_robustness"
+    }
+   ],
+   "killer_count": 5,
+   "seconds": 51.6
+  },
+  {
+   "id": "BM03",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "The warmest cell decides whether it is too cold, so the coldest one is charged while frozen",
+   "link": "memory",
+   "old": "        if reading.min_temp_c < s.temp_min_charge_c:",
+   "new": "        if reading.max_temp_c < s.temp_min_charge_c:",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_limits.py::test_a_cold_pack_is_not_charged_at_all[-0.1]",
+     "name": "test_a_cold_pack_is_not_charged_at_all",
+     "title": "Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_robustness.py::test_a_pack_below_freezing_is_never_offered_charge",
+     "name": "test_a_pack_below_freezing_is_never_offered_charge",
+     "title": "Cold is an absolute rule, not a derating: below zero the answer is zero.",
+     "suite": "test_robustness"
+    }
+   ],
+   "killer_count": 2,
+   "seconds": 48.5
+  },
+  {
+   "id": "BM04",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "Tapering never starts, so full current runs until the cell is full and then stops dead",
+   "link": "memory",
+   "old": "        if reading.cell_max_v > s.cell_taper_v:",
+   "new": "        if reading.cell_max_v > s.cell_full_v:",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "name": "test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "title": "Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_bus_faults.py::test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "name": "test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "title": "When the BMS stops being heard, the only safe reading of the bus is a limit of zero.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4375-0.75]",
+     "name": "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage",
+     "title": "Between the taper voltage and the full voltage the limit is a straight line down to zero.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.475-0.5]",
+     "name": "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage",
+     "title": "Between the taper voltage and the full voltage the limit is a straight line down to zero.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.5125-0.25]",
+     "name": "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage",
+     "title": "Between the taper voltage and the full voltage the limit is a straight line down to zero.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[top-up]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[imbalanced]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[cold-morning]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[hot-afternoon]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[lossy-bus]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[quiet-bus]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_careless_charger_is_what_the_contactor_is_for",
+     "name": "test_a_careless_charger_is_what_the_contactor_is_for",
+     "title": "A charger that keeps a limit it has not heard again drives a cell to its ceiling.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 12,
+   "seconds": 42.9
+  },
+  {
+   "id": "BM05",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "The taper is measured to the wrong ceiling, so it never reaches zero where it should",
+   "link": "memory",
+   "old": "            share = (s.cell_full_v - reading.cell_max_v) / span",
+   "new": "            share = (s.cell_max_v - reading.cell_max_v) / span",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "name": "test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "title": "Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_bus_faults.py::test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "name": "test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "title": "When the BMS stops being heard, the only safe reading of the bus is a limit of zero.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4375-0.75]",
+     "name": "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage",
+     "title": "Between the taper voltage and the full voltage the limit is a straight line down to zero.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.475-0.5]",
+     "name": "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage",
+     "title": "Between the taper voltage and the full voltage the limit is a straight line down to zero.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.5125-0.25]",
+     "name": "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage",
+     "title": "Between the taper voltage and the full voltage the limit is a straight line down to zero.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[top-up]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[imbalanced]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[cold-morning]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[hot-afternoon]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[lossy-bus]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[quiet-bus]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_careless_charger_is_what_the_contactor_is_for",
+     "name": "test_a_careless_charger_is_what_the_contactor_is_for",
+     "title": "A charger that keeps a limit it has not heard again drives a cell to its ceiling.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 12,
+   "seconds": 43.3
+  },
+  {
+   "id": "BM06",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "The taper runs the wrong way: the fuller the cell, the more current is offered",
+   "link": "memory",
+   "old": "            share = (s.cell_full_v - reading.cell_max_v) / span\n            allowed = s.max_charge_a * share",
+   "new": "            share = (reading.cell_max_v - s.cell_taper_v) / span\n            allowed = s.max_charge_a * share",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "name": "test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "title": "Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4375-0.75]",
+     "name": "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage",
+     "title": "Between the taper voltage and the full voltage the limit is a straight line down to zero.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.5125-0.25]",
+     "name": "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage",
+     "title": "Between the taper voltage and the full voltage the limit is a straight line down to zero.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[top-up]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[imbalanced]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[cold-morning]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[hot-afternoon]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[lossy-bus]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[quiet-bus]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_careless_charger_is_what_the_contactor_is_for",
+     "name": "test_a_careless_charger_is_what_the_contactor_is_for",
+     "title": "A charger that keeps a limit it has not heard again drives a cell to its ceiling.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 10,
+   "seconds": 41.0
+  },
+  {
+   "id": "BM07",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "Charge current is never derated for heat: it is full current right up to the thermal fault",
+   "link": "memory",
+   "old": "        if reading.max_temp_c > s.temp_derate_c:\n            span = s.temp_max_c - s.temp_derate_c\n            share = max(0.0, (s.temp_max_c - reading.max_temp_c) / span)\n            warm = s.max_charge_a * share\n            if warm < allowed:\n                allowed, why = warm, \"derating: the pack is warm\"\n            flags |= FLAG_TEMP_HIGH",
+   "new": "        if reading.max_temp_c > s.temp_max_c:\n            span = s.temp_max_c - s.temp_derate_c\n            share = max(0.0, (s.temp_max_c - reading.max_temp_c) / span)\n            warm = s.max_charge_a * share\n            if warm < allowed:\n                allowed, why = warm, \"derating: the pack is warm\"\n            flags |= FLAG_TEMP_HIGH",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_limits.py::test_a_warm_pack_is_derated_rather_than_stopped",
+     "name": "test_a_warm_pack_is_derated_rather_than_stopped",
+     "title": "Between the derate temperature and the maximum, both limits fall off in proportion.",
+     "suite": "test_limits"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 42.1
+  },
+  {
+   "id": "BM08",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "The discharge taper aims at the hard floor again, undoing finding BC-2",
+   "link": "memory",
+   "old": "            share = max(0.0, (reading.cell_min_v - s.cell_empty_v) / (s.cell_low_v - s.cell_empty_v))",
+   "new": "            share = max(0.0, (reading.cell_min_v - s.cell_min_v) / (s.cell_low_v - s.cell_min_v))",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_limits.py::test_the_discharge_limit_also_stops_short_of_its_hard_floor",
+     "name": "test_the_discharge_limit_also_stops_short_of_its_hard_floor",
+     "title": "The same margin exists on the way down, which it did not until finding BC-2.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing",
+     "name": "test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing",
+     "title": "In the hundred millivolts below the empty line, the discharge limit is zero and not negative.",
+     "suite": "test_limits"
+    }
+   ],
+   "killer_count": 2,
+   "seconds": 41.7
+  },
+  {
+   "id": "BM09",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "Discharge tapering starts 300 mV too late, so the pack is pulled hard until it is nearly flat",
+   "link": "memory",
+   "old": "        if reading.cell_min_v <= s.cell_low_v:",
+   "new": "        if reading.cell_min_v <= s.cell_empty_v:",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[empty]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 41.1
+  },
+  {
+   "id": "BM10",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "A cell below the empty line publishes a negative discharge limit, which means whatever the reader guesses",
+   "link": "memory",
+   "old": "            share = max(0.0, (reading.cell_min_v - s.cell_empty_v) / (s.cell_low_v - s.cell_empty_v))",
+   "new": "            share = (reading.cell_min_v - s.cell_empty_v) / (s.cell_low_v - s.cell_empty_v)",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_limits.py::test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing",
+     "name": "test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing",
+     "title": "In the hundred millivolts below the empty line, the discharge limit is zero and not negative.",
+     "suite": "test_limits"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 49.3
+  },
+  {
+   "id": "BM11",
+   "area": "law",
+   "file": "src/battery_lab/bms.py",
+   "title": "The published charge voltage is the hard ceiling times sixteen, so a CV charger sits on the limit",
+   "link": "memory",
+   "old": "                charge_voltage_v=s.cell_full_v * CELL_COUNT,",
+   "new": "                charge_voltage_v=s.cell_max_v * CELL_COUNT,",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_limits.py::test_the_published_charge_voltage_is_the_full_line_and_not_the_ceiling",
+     "name": "test_the_published_charge_voltage_is_the_full_line_and_not_the_ceiling",
+     "title": "The fourth number in the frame is a voltage, and a CV charger will sit on it all day.",
+     "suite": "test_limits"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 49.9
+  },
+  {
+   "id": "BM12",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "A measurement from any time at all is treated as current, so a dead sensor reads as a healthy pack",
+   "link": "memory",
+   "old": "        if reading.age_s > s.stale_after_s:\n            return \"the sensors have gone quiet\"",
+   "new": "        if False:\n            return \"the sensors have gone quiet\"",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_limits.py::test_each_hard_fault_opens_the_contactor_and_publishes_zero[sensors that have gone quiet-values4]",
+     "name": "test_each_hard_fault_opens_the_contactor_and_publishes_zero",
+     "title": "Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_a_quiet_sensor_is_not_a_safe_sensor",
+     "name": "test_a_quiet_sensor_is_not_a_safe_sensor",
+     "title": "A reading older than half a second is not a reading, and the BMS stops rather than hopes.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_robustness.py::test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits",
+     "name": "test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits",
+     "title": "If anything is outside the hard window, nothing is offered in either direction.",
+     "suite": "test_robustness"
+    }
+   ],
+   "killer_count": 3,
+   "seconds": 52.0
+  },
+  {
+   "id": "BM13",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "Only charging counts as over-current, so a short circuit on the load side is not a fault",
+   "link": "memory",
+   "old": "        if abs(reading.current_a) >= s.over_current_a:",
+   "new": "        if reading.current_a >= s.over_current_a:",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_robustness.py::test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits",
+     "name": "test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits",
+     "title": "If anything is outside the hard window, nothing is offered in either direction.",
+     "suite": "test_robustness"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 51.9
+  },
+  {
+   "id": "BM14",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "A fault never latches the first time, so the contactor stays closed through it",
+   "link": "memory",
+   "old": "        fault = self._hard_faults(reading)\n        if fault and not self.fault:",
+   "new": "        fault = self._hard_faults(reading)\n        if fault and self.fault:",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_latch.py::test_a_cell_above_the_recovery_line_keeps_the_contactor_open",
+     "name": "test_a_cell_above_the_recovery_line_keeps_the_contactor_open",
+     "title": "A fault clears only once the cell has come back down, not merely below the hard ceiling.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_latch.py::test_the_quiet_period_starts_again_every_time_the_trouble_comes_back",
+     "name": "test_the_quiet_period_starts_again_every_time_the_trouble_comes_back",
+     "title": "Four seconds of calm, one bad reading, four seconds of calm is not nine seconds of calm.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_latch.py::test_three_trips_in_quick_succession_reach_the_lockout",
+     "name": "test_three_trips_in_quick_succession_reach_the_lockout",
+     "title": "Trips are forgiven only after the pack has been healthy for a while, not immediately.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_latch.py::test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven",
+     "name": "test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven",
+     "title": "The other half of the same rule: a lockout is for repeated trouble, not for a bad week.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_limits.py::test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell over its ceiling-values0]",
+     "name": "test_each_hard_fault_opens_the_contactor_and_publishes_zero",
+     "title": "Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell under its floor-values1]",
+     "name": "test_each_hard_fault_opens_the_contactor_and_publishes_zero",
+     "title": "Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_each_hard_fault_opens_the_contactor_and_publishes_zero[a pack too hot-values2]",
+     "name": "test_each_hard_fault_opens_the_contactor_and_publishes_zero",
+     "title": "Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_each_hard_fault_opens_the_contactor_and_publishes_zero[more current than it is rated for-values3]",
+     "name": "test_each_hard_fault_opens_the_contactor_and_publishes_zero",
+     "title": "Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_each_hard_fault_opens_the_contactor_and_publishes_zero[sensors that have gone quiet-values4]",
+     "name": "test_each_hard_fault_opens_the_contactor_and_publishes_zero",
+     "title": "Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again",
+     "name": "test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again",
+     "title": "Coming back below the ceiling is not enough: the cell has to settle and stay settled.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_bms_stops_re_closing_after_a_few_trips_in_a_row",
+     "name": "test_the_bms_stops_re_closing_after_a_few_trips_in_a_row",
+     "title": "Three faults with no settled period between them lock the contactor open: finding BC-1.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_a_quiet_sensor_is_not_a_safe_sensor",
+     "name": "test_a_quiet_sensor_is_not_a_safe_sensor",
+     "title": "A reading older than half a second is not a reading, and the BMS stops rather than hopes.",
+     "suite": "test_limits"
+    }
+   ],
+   "killer_count": 17,
+   "seconds": 44.2
+  },
+  {
+   "id": "BM15",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "The lockout is gone: the BMS re-closes into the same fault for ever, which is finding BC-1",
+   "link": "memory",
+   "old": "            if self.trips >= s.retries_before_lockout:\n                self.locked_until = reading.clock + s.lockout_s",
+   "new": "            if False:\n                self.locked_until = reading.clock + s.lockout_s",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_latch.py::test_three_trips_in_quick_succession_reach_the_lockout",
+     "name": "test_three_trips_in_quick_succession_reach_the_lockout",
+     "title": "Trips are forgiven only after the pack has been healthy for a while, not immediately.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_bms_stops_re_closing_after_a_few_trips_in_a_row",
+     "name": "test_the_bms_stops_re_closing_after_a_few_trips_in_a_row",
+     "title": "Three faults with no settled period between them lock the contactor open: finding BC-1.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out",
+     "name": "test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out",
+     "title": "A charger that obeys nothing is stopped, and stopping it does not cost ninety operations.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 3,
+   "seconds": 43.2
+  },
+  {
+   "id": "BM16",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "A high-cell fault clears while the cell is still high, so the contactor chatters at the ceiling",
+   "link": "memory",
+   "old": "            and reading.cell_max_v <= s.recover_cell_v",
+   "new": "            and reading.cell_max_v <= s.cell_max_v",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_latch.py::test_a_cell_above_the_recovery_line_keeps_the_contactor_open",
+     "name": "test_a_cell_above_the_recovery_line_keeps_the_contactor_open",
+     "title": "A fault clears only once the cell has come back down, not merely below the hard ceiling.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_latch.py::test_the_quiet_period_starts_again_every_time_the_trouble_comes_back",
+     "name": "test_the_quiet_period_starts_again_every_time_the_trouble_comes_back",
+     "title": "Four seconds of calm, one bad reading, four seconds of calm is not nine seconds of calm.",
+     "suite": "test_latch"
+    }
+   ],
+   "killer_count": 2,
+   "seconds": 41.4
+  },
+  {
+   "id": "BM17",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "Recovery needs no quiet period at all, so one calm reading re-closes the contactor",
+   "link": "memory",
+   "old": "        return reading.clock - self._recover_since >= s.recover_hold_s",
+   "new": "        return True",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_latch.py::test_the_quiet_period_starts_again_every_time_the_trouble_comes_back",
+     "name": "test_the_quiet_period_starts_again_every_time_the_trouble_comes_back",
+     "title": "Four seconds of calm, one bad reading, four seconds of calm is not nine seconds of calm.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_limits.py::test_each_hard_fault_opens_the_contactor_and_publishes_zero[more current than it is rated for-values3]",
+     "name": "test_each_hard_fault_opens_the_contactor_and_publishes_zero",
+     "title": "Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_limits.py::test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again",
+     "name": "test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again",
+     "title": "Coming back below the ceiling is not enough: the cell has to settle and stay settled.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_robustness.py::test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits",
+     "name": "test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits",
+     "title": "If anything is outside the hard window, nothing is offered in either direction.",
+     "suite": "test_robustness"
+    }
+   ],
+   "killer_count": 4,
+   "seconds": 43.5
+  },
+  {
+   "id": "BM18",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "The quiet period is not restarted when things go wrong again, so old calm counts for new trouble",
+   "link": "memory",
+   "old": "        if not calm:\n            self._recover_since = None\n            return False",
+   "new": "        if not calm:\n            return False",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_latch.py::test_the_quiet_period_starts_again_every_time_the_trouble_comes_back",
+     "name": "test_the_quiet_period_starts_again_every_time_the_trouble_comes_back",
+     "title": "Four seconds of calm, one bad reading, four seconds of calm is not nine seconds of calm.",
+     "suite": "test_latch"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 42.1
+  },
+  {
+   "id": "BM19",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "One healthy reading forgives every trip, so the lockout can never be reached",
+   "link": "memory",
+   "old": "        elif reading.clock - self._healthy_since >= self.s.settled_s:\n            self.trips = 0",
+   "new": "        elif reading.clock - self._healthy_since >= 0:\n            self.trips = 0",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_latch.py::test_three_trips_in_quick_succession_reach_the_lockout",
+     "name": "test_three_trips_in_quick_succession_reach_the_lockout",
+     "title": "Trips are forgiven only after the pack has been healthy for a while, not immediately.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_latch.py::test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven",
+     "name": "test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven",
+     "title": "The other half of the same rule: a lockout is for repeated trouble, not for a bad week.",
+     "suite": "test_latch"
+    }
+   ],
+   "killer_count": 2,
+   "seconds": 41.8
+  },
+  {
+   "id": "BM20",
+   "area": "latch",
+   "file": "src/battery_lab/bms.py",
+   "title": "The lockout is announced and then ignored",
+   "link": "memory",
+   "old": "            if reading.clock < self.locked_until:\n                return False",
+   "new": "            if False:\n                return False",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_latch.py::test_three_trips_in_quick_succession_reach_the_lockout",
+     "name": "test_three_trips_in_quick_succession_reach_the_lockout",
+     "title": "Trips are forgiven only after the pack has been healthy for a while, not immediately.",
+     "suite": "test_latch"
+    },
+    {
+     "id": "tests/test_limits.py::test_the_bms_stops_re_closing_after_a_few_trips_in_a_row",
+     "name": "test_the_bms_stops_re_closing_after_a_few_trips_in_a_row",
+     "title": "Three faults with no settled period between them lock the contactor open: finding BC-1.",
+     "suite": "test_limits"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out",
+     "name": "test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out",
+     "title": "A charger that obeys nothing is stopped, and stopping it does not cost ninety operations.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 3,
+   "seconds": 42.6
+  },
+  {
+   "id": "BM21",
+   "area": "obey",
+   "file": "src/battery_lab/consumer.py",
+   "title": "A limit heard once is trusted for ever: exactly the reckless charger, now shipped as the normal one",
+   "link": "memory",
+   "old": "        if self.heard is None or clock - self.heard_at > self.s.trust_limits_for_s:\n            return 0.0",
+   "new": "        if self.heard is None:\n            return 0.0",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "name": "test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "title": "When the BMS stops being heard, the only safe reading of the bus is a limit of zero.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "name": "test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "title": "After the trust window, silence is a limit of nothing — not the last number that was liked.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_the_careless_charger_does_exactly_the_wrong_thing",
+     "name": "test_the_careless_charger_does_exactly_the_wrong_thing",
+     "title": "The charger written without a timeout keeps the last limit for ever, and this is how it shows.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[quiet-bus]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_careless_charger_is_what_the_contactor_is_for",
+     "name": "test_a_careless_charger_is_what_the_contactor_is_for",
+     "title": "A charger that keeps a limit it has not heard again drives a cell to its ceiling.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 5,
+   "seconds": 41.1
+  },
+  {
+   "id": "BM22",
+   "area": "obey",
+   "file": "src/battery_lab/consumer.py",
+   "title": "The two limits are swapped, so a full pack is charged at the discharge limit",
+   "link": "memory",
+   "old": "        if self.wants_a >= 0:\n            return min(self.s.own_max_charge_a, self.heard.charge_current_a)\n        return min(self.s.own_max_discharge_a, self.heard.discharge_current_a)\n\n    def step",
+   "new": "        if self.wants_a >= 0:\n            return min(self.s.own_max_charge_a, self.heard.discharge_current_a)\n        return min(self.s.own_max_discharge_a, self.heard.charge_current_a)\n\n    def step",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "name": "test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "title": "Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_bus_faults.py::test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "name": "test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "title": "When the BMS stops being heard, the only safe reading of the bus is a limit of zero.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_charger_never_asks_for_more_than_it_was_allowed",
+     "name": "test_a_charger_never_asks_for_more_than_it_was_allowed",
+     "title": "Whatever it wants, the current it draws settles at the limit it last heard.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s",
+     "name": "test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s",
+     "title": "The ceiling is the lower of the two: a 100 A charger cannot use a 150 A allowance.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "name": "test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "title": "After the trust window, silence is a limit of nothing — not the last number that was liked.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_charger_comes_down_faster_than_it_goes_up",
+     "name": "test_a_charger_comes_down_faster_than_it_goes_up",
+     "title": "Both directions are ramped, but the direction that protects cells is the quicker one.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_zero_means_stop_and_not_unlimited",
+     "name": "test_zero_means_stop_and_not_unlimited",
+     "title": "A charge limit of zero is the most important number on the bus, and it means zero.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_an_inverter_drawing_from_the_pack_obeys_the_other_limit",
+     "name": "test_an_inverter_drawing_from_the_pack_obeys_the_other_limit",
+     "title": "A discharging consumer is held by the discharge limit, and the charge limit does not apply.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[top-up]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[imbalanced]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[cold-morning]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[hot-afternoon]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 18,
+   "seconds": 42.1
+  },
+  {
+   "id": "BM23",
+   "area": "obey",
+   "file": "src/battery_lab/consumer.py",
+   "title": "The charger takes what it wants and ignores the limit entirely",
+   "link": "memory",
+   "old": "        target = min(abs(self.wants_a), ceiling)",
+   "new": "        target = abs(self.wants_a)",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "name": "test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many",
+     "title": "Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_bus_faults.py::test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "name": "test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out",
+     "title": "When the BMS stops being heard, the only safe reading of the bus is a limit of zero.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_charger_never_asks_for_more_than_it_was_allowed",
+     "name": "test_a_charger_never_asks_for_more_than_it_was_allowed",
+     "title": "Whatever it wants, the current it draws settles at the limit it last heard.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s",
+     "name": "test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s",
+     "title": "The ceiling is the lower of the two: a 100 A charger cannot use a 150 A allowance.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "name": "test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "title": "After the trust window, silence is a limit of nothing — not the last number that was liked.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_charger_comes_down_faster_than_it_goes_up",
+     "name": "test_a_charger_comes_down_faster_than_it_goes_up",
+     "title": "Both directions are ramped, but the direction that protects cells is the quicker one.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_zero_means_stop_and_not_unlimited",
+     "name": "test_zero_means_stop_and_not_unlimited",
+     "title": "A charge limit of zero is the most important number on the bus, and it means zero.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_an_inverter_drawing_from_the_pack_obeys_the_other_limit",
+     "name": "test_an_inverter_drawing_from_the_pack_obeys_the_other_limit",
+     "title": "A discharging consumer is held by the discharge limit, and the charge limit does not apply.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[top-up]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[imbalanced]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[cold-morning]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    },
+    {
+     "id": "tests/test_promises.py::test_a_whole_run_stays_inside_its_budget[hot-afternoon]",
+     "name": "test_a_whole_run_stays_inside_its_budget",
+     "title": "Over a whole run, no cell is pushed past the line and the contactor is never needed.",
+     "suite": "test_promises"
+    }
+   ],
+   "killer_count": 18,
+   "seconds": 43.4
+  },
+  {
+   "id": "BM24",
+   "area": "obey",
+   "file": "src/battery_lab/consumer.py",
+   "title": "Coming down is as slow as going up, so every published cut takes four times as long to land",
+   "link": "memory",
+   "old": "        rate = self.s.fall_ramp_a_per_s if falling else self.s.ramp_a_per_s",
+   "new": "        rate = self.s.ramp_a_per_s",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_obedience.py::test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "name": "test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "title": "After the trust window, silence is a limit of nothing — not the last number that was liked.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_charger_comes_down_faster_than_it_goes_up",
+     "name": "test_a_charger_comes_down_faster_than_it_goes_up",
+     "title": "Both directions are ramped, but the direction that protects cells is the quicker one.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_robustness.py::test_a_charger_never_draws_more_than_the_last_limit_it_heard",
+     "name": "test_a_charger_never_draws_more_than_the_last_limit_it_heard",
+     "title": "Over any sequence of limits, the current is under the one in force or still ramping down to it.",
+     "suite": "test_robustness"
+    }
+   ],
+   "killer_count": 3,
+   "seconds": 46.0
+  },
+  {
+   "id": "BM25",
+   "area": "obey",
+   "file": "src/battery_lab/consumer.py",
+   "title": "The ramp rates are the wrong way round: brisk going up, leisurely coming down",
+   "link": "memory",
+   "old": "        falling = abs(target) < abs(self.drawing_a)",
+   "new": "        falling = abs(target) > abs(self.drawing_a)",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_obedience.py::test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "name": "test_a_limit_that_has_not_been_heard_lately_means_zero",
+     "title": "After the trust window, silence is a limit of nothing — not the last number that was liked.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_obedience.py::test_a_charger_comes_down_faster_than_it_goes_up",
+     "name": "test_a_charger_comes_down_faster_than_it_goes_up",
+     "title": "Both directions are ramped, but the direction that protects cells is the quicker one.",
+     "suite": "test_obedience"
+    },
+    {
+     "id": "tests/test_robustness.py::test_a_charger_never_draws_more_than_the_last_limit_it_heard",
+     "name": "test_a_charger_never_draws_more_than_the_last_limit_it_heard",
+     "title": "Over any sequence of limits, the current is under the one in force or still ramping down to it.",
+     "suite": "test_robustness"
+    }
+   ],
+   "killer_count": 3,
+   "seconds": 45.8
+  },
+  {
+   "id": "BM26",
+   "area": "wire",
+   "file": "src/battery_lab/wire.py",
+   "title": "Every signal is laid out little-endian, so the big-endian alarm word reads as nonsense",
+   "link": "memory",
+   "old": "    if not signal.big_endian:\n        return [signal.start + index for index in range(signal.length)]",
+   "new": "    if True:\n        return [signal.start + index for index in range(signal.length)]",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_signals.py::test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Alarms]",
+     "name": "test_every_message_is_laid_out_exactly_as_the_dbc_says",
+     "title": "Each message encodes to the same bytes as cantools does from the published DBC.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_every_message_is_laid_out_exactly_as_the_dbc_says[CONSUMER_Status]",
+     "name": "test_every_message_is_laid_out_exactly_as_the_dbc_says",
+     "title": "Each message encodes to the same bytes as cantools does from the published DBC.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Alarms]",
+     "name": "test_the_two_agree_on_values_nobody_would_think_to_try",
+     "title": "Over generated values, including the extremes of every signal, the two layouts never differ.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_the_two_agree_on_values_nobody_would_think_to_try[CONSUMER_Status]",
+     "name": "test_the_two_agree_on_values_nobody_would_think_to_try",
+     "title": "Over generated values, including the extremes of every signal, the two layouts never differ.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_a_signal_written_the_other_way_round_lands_in_different_bytes",
+     "name": "test_a_signal_written_the_other_way_round_lands_in_different_bytes",
+     "title": "Motorola and Intel put the same number in different places, which is the whole hazard.",
+     "suite": "test_signals"
+    }
+   ],
+   "killer_count": 5,
+   "seconds": 40.6
+  },
+  {
+   "id": "BM27",
+   "area": "wire",
+   "file": "src/battery_lab/wire.py",
+   "title": "A big-endian signal is written with its bits in the wrong order",
+   "link": "memory",
+   "old": "    return list(reversed(out))  # the last bit written is the least significant",
+   "new": "    return out  # the last bit written is the least significant",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_signals.py::test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Alarms]",
+     "name": "test_every_message_is_laid_out_exactly_as_the_dbc_says",
+     "title": "Each message encodes to the same bytes as cantools does from the published DBC.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_every_message_is_laid_out_exactly_as_the_dbc_says[CONSUMER_Status]",
+     "name": "test_every_message_is_laid_out_exactly_as_the_dbc_says",
+     "title": "Each message encodes to the same bytes as cantools does from the published DBC.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Alarms]",
+     "name": "test_the_two_agree_on_values_nobody_would_think_to_try",
+     "title": "Over generated values, including the extremes of every signal, the two layouts never differ.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_the_two_agree_on_values_nobody_would_think_to_try[CONSUMER_Status]",
+     "name": "test_the_two_agree_on_values_nobody_would_think_to_try",
+     "title": "Over generated values, including the extremes of every signal, the two layouts never differ.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_a_signal_written_the_other_way_round_lands_in_different_bytes",
+     "name": "test_a_signal_written_the_other_way_round_lands_in_different_bytes",
+     "title": "Motorola and Intel put the same number in different places, which is the whole hazard.",
+     "suite": "test_signals"
+    }
+   ],
+   "killer_count": 5,
+   "seconds": 45.6
+  },
+  {
+   "id": "BM28",
+   "area": "wire",
+   "file": "src/battery_lab/wire.py",
+   "title": "A negative current decodes as about 6,553 amps, because the sign is never undone",
+   "link": "memory",
+   "old": "    if signal.signed and raw >= (1 << (signal.length - 1)):\n        raw -= 1 << signal.length",
+   "new": "    if False:\n        raw -= 1 << signal.length",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_signals.py::test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Limits]",
+     "name": "test_every_message_is_laid_out_exactly_as_the_dbc_says",
+     "title": "Each message encodes to the same bytes as cantools does from the published DBC.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Measurements]",
+     "name": "test_every_message_is_laid_out_exactly_as_the_dbc_says",
+     "title": "Each message encodes to the same bytes as cantools does from the published DBC.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_every_message_is_laid_out_exactly_as_the_dbc_says[CONSUMER_Status]",
+     "name": "test_every_message_is_laid_out_exactly_as_the_dbc_says",
+     "title": "Each message encodes to the same bytes as cantools does from the published DBC.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Limits]",
+     "name": "test_the_two_agree_on_values_nobody_would_think_to_try",
+     "title": "Over generated values, including the extremes of every signal, the two layouts never differ.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Measurements]",
+     "name": "test_the_two_agree_on_values_nobody_would_think_to_try",
+     "title": "Over generated values, including the extremes of every signal, the two layouts never differ.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_the_two_agree_on_values_nobody_would_think_to_try[CONSUMER_Status]",
+     "name": "test_the_two_agree_on_values_nobody_would_think_to_try",
+     "title": "Over generated values, including the extremes of every signal, the two layouts never differ.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_a_negative_current_survives_the_wire",
+     "name": "test_a_negative_current_survives_the_wire",
+     "title": "A discharge is a negative number in a signed signal, and comes back negative.",
+     "suite": "test_signals"
+    }
+   ],
+   "killer_count": 7,
+   "seconds": 43.8
+  },
+  {
+   "id": "BM29",
+   "area": "wire",
+   "file": "src/battery_lab/wire.py",
+   "title": "A value past the end of a signed signal wraps round, so too much charge reads as discharge",
+   "link": "memory",
+   "old": "        raw = max(-span, min(span - 1, raw))",
+   "new": "        raw = raw",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_signals.py::test_a_value_too_big_for_its_signal_is_clipped_not_wrapped",
+     "name": "test_a_value_too_big_for_its_signal_is_clipped_not_wrapped",
+     "title": "A limit of 900 A cannot fit, and must not come back as a small negative number.",
+     "suite": "test_signals"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 39.4
+  },
+  {
+   "id": "BM30",
+   "area": "wire",
+   "file": "src/battery_lab/wire.py",
+   "title": "The offset is dropped, so temperatures in kelvin are reported as kelvin",
+   "link": "memory",
+   "old": "    return raw * signal.scale + signal.offset",
+   "new": "    return raw * signal.scale",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_signals.py::test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_CellDetail]",
+     "name": "test_every_message_is_laid_out_exactly_as_the_dbc_says",
+     "title": "Each message encodes to the same bytes as cantools does from the published DBC.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_the_two_agree_on_values_nobody_would_think_to_try[BMS_CellDetail]",
+     "name": "test_the_two_agree_on_values_nobody_would_think_to_try",
+     "title": "Over generated values, including the extremes of every signal, the two layouts never differ.",
+     "suite": "test_signals"
+    },
+    {
+     "id": "tests/test_signals.py::test_a_temperature_in_kelvin_comes_back_in_degrees",
+     "name": "test_a_temperature_in_kelvin_comes_back_in_degrees",
+     "title": "The cell detail message sends kelvin, as plenty of real packs do; the offset undoes it.",
+     "suite": "test_signals"
+    }
+   ],
+   "killer_count": 3,
+   "seconds": 43.4
+  },
+  {
+   "id": "BM31",
+   "area": "wire",
+   "file": "src/battery_lab/wire.py",
+   "title": "A short frame is decoded anyway, from whatever bytes happen to be there",
+   "link": "memory",
+   "old": "    if len(data) != message.length:\n        raise ValueError(f\"{message.name} is {message.length} bytes, got {len(data)}\")",
+   "new": "    if False:\n        raise ValueError(f\"{message.name} is {message.length} bytes, got {len(data)}\")",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_signals.py::test_a_frame_of_the_wrong_length_is_refused_rather_than_guessed_at",
+     "name": "test_a_frame_of_the_wrong_length_is_refused_rather_than_guessed_at",
+     "title": "Seven bytes where eight are expected is an error, not six good signals and a shrug.",
+     "suite": "test_signals"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 42.8
+  },
+  {
+   "id": "BM32",
+   "area": "bus",
+   "file": "src/battery_lab/bus.py",
+   "title": "The transmit error counter never climbs, so a node that cannot transmit never goes bus-off",
+   "link": "memory",
+   "old": "        self.transmit_errors += 8",
+   "new": "        self.transmit_errors += 0",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus",
+     "name": "test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus",
+     "title": "Eight on the error counter per failed send, a warning at 96, and bus-off at 256.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_bus_faults.py::test_a_node_that_went_bus_off_comes_back_by_itself",
+     "name": "test_a_node_that_went_bus_off_comes_back_by_itself",
+     "title": "Recovery is automatic after the quiet period, and the error counter starts again from zero.",
+     "suite": "test_bus_faults"
+    }
+   ],
+   "killer_count": 2,
+   "seconds": 40.5
+  },
+  {
+   "id": "BM33",
+   "area": "bus",
+   "file": "src/battery_lab/bus.py",
+   "title": "Bus-off comes ten times too late, long after the standard says to stop talking",
+   "link": "memory",
+   "old": "        if self.transmit_errors >= BUS_OFF_AT and not self.bus_off:",
+   "new": "        if self.transmit_errors >= BUS_OFF_AT * 10 and not self.bus_off:",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus",
+     "name": "test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus",
+     "title": "Eight on the error counter per failed send, a warning at 96, and bus-off at 256.",
+     "suite": "test_bus_faults"
+    },
+    {
+     "id": "tests/test_bus_faults.py::test_a_node_that_went_bus_off_comes_back_by_itself",
+     "name": "test_a_node_that_went_bus_off_comes_back_by_itself",
+     "title": "Recovery is automatic after the quiet period, and the error counter starts again from zero.",
+     "suite": "test_bus_faults"
+    }
+   ],
+   "killer_count": 2,
+   "seconds": 43.7
+  },
+  {
+   "id": "BM34",
+   "area": "bus",
+   "file": "src/battery_lab/bus.py",
+   "title": "Arbitration is backwards: the least urgent identifier wins the bus",
+   "link": "memory",
+   "old": "        out = sorted(self.queued, key=lambda frame: (frame.at, frame.frame_id))",
+   "new": "        out = sorted(self.queued, key=lambda frame: (frame.at, -frame.frame_id))",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_bus_faults.py::test_the_lower_identifier_wins_the_bus",
+     "name": "test_the_lower_identifier_wins_the_bus",
+     "title": "Two nodes that start at the same moment do not collide: the smaller identifier goes first.",
+     "suite": "test_bus_faults"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 40.4
+  },
+  {
+   "id": "BM35",
+   "area": "diag",
+   "file": "src/battery_lab/uds.py",
+   "title": "A diagnostic session never times out, so a tester unplugged mid-job leaves the ECU unlocked",
+   "link": "memory",
+   "old": "        return self.kind != DEFAULT_SESSION and now - self.last_heard > S3_TIMEOUT_S",
+   "new": "        return False",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_uds.py::test_the_wrong_key_is_refused_and_counted",
+     "name": "test_the_wrong_key_is_refused_and_counted",
+     "title": "Three wrong keys and the server stops answering the question for a while.",
+     "suite": "test_uds"
+    },
+    {
+     "id": "tests/test_uds.py::test_a_session_that_times_out_locks_the_door_behind_it",
+     "name": "test_a_session_that_times_out_locks_the_door_behind_it",
+     "title": "Five seconds without a word and the server is back in the default session, and locked.",
+     "suite": "test_uds"
+    }
+   ],
+   "killer_count": 2,
+   "seconds": 39.9
+  },
+  {
+   "id": "BM36",
+   "area": "diag",
+   "file": "src/battery_lab/uds.py",
+   "title": "Keys can be guessed without limit, at bus speed",
+   "link": "memory",
+   "old": "                if self.session.attempts >= MAX_ATTEMPTS:\n                    self.session.locked_until = now + SECURITY_DELAY_S",
+   "new": "                if False:\n                    self.session.locked_until = now + SECURITY_DELAY_S",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_uds.py::test_the_wrong_key_is_refused_and_counted",
+     "name": "test_the_wrong_key_is_refused_and_counted",
+     "title": "Three wrong keys and the server stops answering the question for a while.",
+     "suite": "test_uds"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 40.5
+  },
+  {
+   "id": "BM37",
+   "area": "diag",
+   "file": "src/battery_lab/uds.py",
+   "title": "Out-of-order segments are stitched together as if they had arrived in order",
+   "link": "memory",
+   "old": "            raise ValueError(f\"consecutive frame out of order: wanted {expected & 0x0F}, got {frame[0] & 0x0F}\")",
+   "new": "            pass",
+   "caught": true,
+   "killers": [
+    {
+     "id": "tests/test_uds.py::test_a_consecutive_frame_out_of_order_is_an_error_and_not_a_guess",
+     "name": "test_a_consecutive_frame_out_of_order_is_an_error_and_not_a_guess",
+     "title": "A missing frame in the middle must not be stitched over: the message is broken, and says so.",
+     "suite": "test_uds"
+    }
+   ],
+   "killer_count": 1,
+   "seconds": 41.2
+  }
+ ]
+}
