@@ -1,0 +1,145 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '35 4 * * *' # nightly, 04:35 UTC
+  workflow_dispatch:
+    inputs:
+      mutants:
+        description: 'Also run the mutation check (about 20 minutes)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # publish the reports and the visual page to gh-pages
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v5 # Allure CLI needs Java
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install
+        run: |
+          pip install -e ".[dev,pages]"
+          python -m playwright install --with-deps chromium
+
+      - name: A virtual CAN interface in the kernel
+        # vcan0 is what makes the SocketCAN run real: the frames go through the Linux network
+        # stack exactly as they would through a USB adapter. Without it those tests skip.
+        run: |
+          sudo modprobe vcan
+          sudo ip link add dev vcan0 type vcan
+          sudo ip link set up vcan0
+          ip -details -brief link show vcan0
+
+      - name: Lint and type check
+        run: |
+          ruff check .
+          ruff format --check .
+          mypy
+
+      - name: A bus in memory
+        id: memory
+        continue-on-error: true
+        env:
+          LINK: memory
+        run: pytest -m "not pages" --alluredir=allure-results
+
+      - name: python-can, virtual bus
+        id: virtual
+        continue-on-error: true
+        env:
+          LINK: virtual
+        run: pytest -m "not pages" --alluredir=allure-results
+
+      - name: SocketCAN vcan0
+        id: vcan
+        continue-on-error: true
+        env:
+          LINK: vcan
+          VCAN: vcan0
+        run: pytest -m "not pages" --alluredir=allure-results
+
+      - name: Build the visual page from this run
+        id: build
+        run: python scripts/build_pages.py --check
+
+      - name: The JavaScript twin decides like the Python BMS
+        id: twin
+        continue-on-error: true
+        run: node --test site/test/twin.test.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: The visual page in a browser
+        id: pages
+        continue-on-error: true
+        env:
+          EVIDENCE: '0'
+        run: pytest -m pages --alluredir=allure-results
+
+      - name: Allure report with history
+        if: always()
+        run: |
+          git fetch origin gh-pages --depth=1 && git worktree add gh-pages-old origin/gh-pages \
+            && cp -r gh-pages-old/history allure-results/ 2>/dev/null || true
+          npx --yes allure-commandline@2 generate allure-results --clean -o site-out
+          cp docs/battery-can.html site-out/
+          mkdir -p site-out/mutants && cp mutants-result.md site-out/mutants/result.md 2>/dev/null || true
+
+      - name: Publish to GitHub Pages
+        if: always() && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: site-out
+          keep_files: true
+
+      - name: Fail the job if anything failed
+        if: >-
+          steps.memory.outcome == 'failure' || steps.virtual.outcome == 'failure'
+          || steps.vcan.outcome == 'failure' || steps.twin.outcome == 'failure'
+          || steps.pages.outcome == 'failure'
+        run: exit 1
+
+  mutants:
+    # On demand: every planted bug, the whole suite once per bug.
+    if: inputs.mutants
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Mutation check
+        run: |
+          python scripts/mutants.py
+          cat mutants-result.md >> "$GITHUB_STEP_SUMMARY"
