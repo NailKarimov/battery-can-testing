@@ -8,12 +8,15 @@ a tester on a workshop floor sends worse than this.
 
 from __future__ import annotations
 
+import pytest
 from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 
 from battery_lab import uds
 from battery_lab.bms import Bms, Limits, Reading, Settings
 from battery_lab.consumer import Consumer, ConsumerSettings
+
+pytestmark = pytest.mark.once  # the law does not depend on the wire its numbers travel down
 
 S = Settings()
 

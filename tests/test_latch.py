@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
+import pytest
+
 from battery_lab.bms import Bms, Reading, Settings
+
+pytestmark = pytest.mark.once  # the law does not depend on the wire its numbers travel down
 
 S = Settings()
 

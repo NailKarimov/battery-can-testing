@@ -12,14 +12,18 @@ the other end of the CAN bus, the frame layer between them and the diagnostic se
 
 ## 2. Results
 
-| Pass                        | Tests | Passed | Failed | Skipped |
-| ----------------------------- | ------: | -------: | -------: | --------: |
-| `LINK=memory` (in-memory bus) |    97 |     96 |      0 |       1 |
-| `LINK=virtual` (python-can)   |    97 |     96 |      0 |       1 |
-| `LINK=vcan` (SocketCAN)       |    97 |     97 |      0 |       0 |
+| Pass                          | Collected | Run here | Passed | Failed | Skipped here |
+| ------------------------------- | ----------: | ---------: | -------: | -------: | -------------: |
+| `LINK=memory` (in-memory bus)   |        98 |       98 |     97 |      0 |            1 |
+| `LINK=virtual` (python-can)     |        98 |        7 |      7 |      0 |           91 |
+| `LINK=vcan` (SocketCAN)         |        98 |        7 |      — |      — |           91 |
+| Browser tests of the page       |        31 |       31 |     31 |      0 |            0 |
 
-The one skip outside CI is the SocketCAN test on a machine with no `vcan0` interface; it names the two commands
-that create one. In CI the runner brings the interface up and nothing is skipped.
+Ninety-one tests skip outside the memory pass on purpose: they are about the law, and a cell does not care which
+cable its limit came down. The seven that are about the wire run everywhere. The one skip in the memory pass is
+the SocketCAN test on a machine with no `vcan0` interface; its skip message names the two commands that create
+one. The `vcan` column is empty because this machine has no CAN interface in its kernel; CI brings one up with
+`ip link add dev vcan0 type vcan` and runs that pass for real.
 
 Beyond pytest:
 

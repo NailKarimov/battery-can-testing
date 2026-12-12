@@ -48,7 +48,7 @@ turns the run into pictures: [open it](https://nailkarimov.github.io/battery-can
 | Language and tools | Python 3.12; pytest, Hypothesis, python-can, cantools, SocketCAN, Allure, ruff, mypy; Playwright and Node.js for the visual page                                                                        |
 | Protocols          | CAN 2.0A at 500 kbit/s with a real DBC (Victron CAN-bus-BMS identifiers), UDS (ISO 14229) over ISO-TP (ISO 15765-2)                                                                                      |
 | Types of testing   | Behaviour over whole runs, boundary (every line of the voltage window), state transitions (the fault latch and its lockout), negative, fail-safe, fault injection on the bus, property-based fuzzing, protocol conformance, cross-implementation |
-| Tests              | 128: 97 behaviour tests, each run over three kinds of link (a bus in memory, python-can's virtual bus, and a real SocketCAN `vcan0`), and 31 browser tests of the visual page                            |
+| Tests              | 129: 98 behaviour tests plus 31 browser tests of the visual page. The seven that are about the wire run over all three links — a bus in memory, python-can's virtual bus and a real SocketCAN `vcan0` — and the rest run once, because a cell does not care which cable its limit came down |
 | Test quality       | 37 planted bugs, caught (`scripts/mutants.py`); the JavaScript twin reproduces 2,040 recorded decisions, 12 charger runs, 360 frames and a whole diagnostic session, number for number                   |
 | Reports            | [Allure](https://nailkarimov.github.io/battery-can-testing/index.html) · [visual page](https://nailkarimov.github.io/battery-can-testing/battery-can.html) · [mutation table](https://nailkarimov.github.io/battery-can-testing/mutants/result.md) |
 
@@ -116,7 +116,7 @@ Locally:
 
 ```bash
 pip install -e ".[dev,pages]"
-pytest                                # the suite over an in-memory bus
+pytest                                # the whole suite over an in-memory bus
 LINK=virtual pytest                   # the same suite over python-can's virtual bus
 sudo ip link add dev vcan0 type vcan && sudo ip link set up vcan0
 LINK=vcan pytest                      # and over a real SocketCAN interface
