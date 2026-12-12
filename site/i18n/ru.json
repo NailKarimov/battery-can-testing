@@ -1,0 +1,962 @@
+{
+  "suites": {
+    "test_promises": [
+      "The three promises, measured over whole runs",
+      "Три обещания, измеренные на целых прогонах",
+      "Not an amp-second over the limit, not a millivolt of overshoot, and a contactor that saves nobody",
+      "Ни одной ампер-секунды сверх лимита, ни одного милливольта перелёта, контактор не спасает никого"
+    ],
+    "test_limits": [
+      "The law: how much current the pack will take and give",
+      "Закон: сколько тока пакет примет и отдаст",
+      "Rule by rule: the voltage window, the thermal derating, the five hard faults",
+      "Правило за правилом — окно напряжения, снижение по температуре, пять жёстких аварий"
+    ],
+    "test_latch": [
+      "The latch: what it takes to close the contactor again",
+      "Фиксация: что нужно, чтобы снова замкнуть контактор",
+      "Every one of these was written because a planted bug survived the rest of the suite",
+      "Все эти тесты написаны потому, что подсаженный баг пережил остальной набор"
+    ],
+    "test_obedience": [
+      "Obedience: what the charger does with the limits it hears",
+      "Послушание: что зарядка делает с услышанными лимитами",
+      "The consumer's three rules, including the one whose absence is the headline run",
+      "Три правила потребителя, включая то единственное, которого не хватает в аварийном прогоне"
+    ],
+    "test_signals": [
+      "Eight bytes: how the signals sit in a frame",
+      "Восемь байт: раскладка сигналов в кадре",
+      "Against cantools reading the real DBC, plus byte order, sign and clipping",
+      "Против cantools, читающего настоящий DBC, плюс порядок байт, знак и обрезка"
+    ],
+    "test_bus_faults": [
+      "Bus faults: lost frames, silence, bus-off",
+      "Аварии шины: потерянные кадры, молчание, bus-off",
+      "What both ends do when the frames stop, and what it costs",
+      "Что делают оба конца, когда кадры кончились, и во что это обходится"
+    ],
+    "test_uds": [
+      "Diagnostics: sessions, the lock and the fault codes",
+      "Диагностика: сессии, замок и коды неисправностей",
+      "UDS over ISO-TP: what a workshop tester sees",
+      "UDS поверх ISO-TP — то, что видит сканер в сервисе"
+    ],
+    "test_robustness": [
+      "Properties over readings nobody wrote",
+      "Свойства на показаниях, которых никто не писал",
+      "Hypothesis generates the readings, including ones no battery produces",
+      "Hypothesis генерирует показания, в том числе те, которых не бывает у батарей"
+    ],
+    "test_links": [
+      "Three links, the same result",
+      "Три канала, один и тот же результат",
+      "A bus in memory, python-can's virtual bus and a real SocketCAN vcan0",
+      "Шина в памяти, виртуальная шина python-can и настоящий SocketCAN vcan0"
+    ]
+  },
+  "areas": {
+    "law": [
+      "the law",
+      "закон"
+    ],
+    "latch": [
+      "the latch",
+      "фиксация"
+    ],
+    "obey": [
+      "obedience",
+      "послушание"
+    ],
+    "wire": [
+      "the wire",
+      "шина"
+    ],
+    "bus": [
+      "bus faults",
+      "аварии шины"
+    ],
+    "diag": [
+      "diagnostics",
+      "диагностика"
+    ]
+  },
+  "mutants": {
+    "BM01": "Заряд прекращается на жёстком потолке, а не с запасом до него, и перелёт достаётся ячейке",
+    "BM02": "Замёрзший пакет всё равно заряжается — так литий осаждается на аноде",
+    "BM03": "Холодно или нет решает самая тёплая ячейка, поэтому самую холодную заряжают замёрзшей",
+    "BM04": "Сбавление не начинается вовсе: полный ток идёт до самого заполнения, а потом обрыв",
+    "BM05": "Сбавление отмеряется не до того потолка, поэтому не доходит до нуля там, где должно",
+    "BM06": "Сбавление идёт наоборот: чем полнее ячейка, тем больше тока предлагается",
+    "BM07": "Ток заряда никогда не снижается по температуре: полный ток вплоть до тепловой аварии",
+    "BM08": "Сбавление разряда снова целится в жёсткий предел — находка BC-2 отменена",
+    "BM09": "Сбавление разряда начинается на 300 мВ позже, и пакет тянут жёстко почти до пустого",
+    "BM10": "Можно опубликовать отрицательный лимит заряда, а он означает что угодно",
+    "BM11": "Опубликованное напряжение заряда — жёсткий потолок на шестнадцать: CV-зарядка сидит на пределе",
+    "BM12": "Показание любой давности считается свежим, поэтому мёртвый датчик читается как здоровый пакет",
+    "BM13": "Перегрузкой считается только заряд, поэтому короткое замыкание со стороны нагрузки — не авария",
+    "BM14": "Авария никогда не фиксируется с первого раза, и контактор остаётся замкнутым",
+    "BM15": "Блокировки нет: BMS вечно замыкается обратно в ту же аварию — это находка BC-1",
+    "BM16": "Авария высокой ячейки снимается, пока ячейка ещё высоко, и контактор стучит у потолка",
+    "BM17": "Для восстановления не нужен период тишины: одно спокойное показание замыкает контактор",
+    "BM18": "Период тишины не перезапускается, когда снова стало плохо: старое спокойствие идёт в зачёт новому",
+    "BM19": "Одно здоровое показание прощает все срабатывания, и до блокировки дело не доходит никогда",
+    "BM20": "Блокировка объявляется, а потом игнорируется",
+    "BM21": "Лимит, услышанный однажды, действует вечно: это ровно та самая безответственная зарядка",
+    "BM22": "Два лимита перепутаны местами, и полный пакет заряжают лимитом разряда",
+    "BM23": "Зарядка берёт сколько хочет и лимит не смотрит вообще",
+    "BM24": "Вниз так же медленно, как вверх, поэтому каждое снижение доходит вчетверо дольше",
+    "BM25": "Скорости перепутаны: бодро вверх, неспешно вниз",
+    "BM26": "Все сигналы раскладываются как little-endian, и big-endian слово аварий читается как мусор",
+    "BM27": "Big-endian сигнал записывается битами в обратном порядке",
+    "BM28": "Отрицательный ток декодируется примерно как 6 553 ампера: знак никогда не снимается",
+    "BM29": "Значение за краем знакового сигнала заворачивается, и избыток заряда читается как разряд",
+    "BM30": "Смещение отброшено, и температура в кельвинах так и уходит в кельвинах",
+    "BM31": "Короткий кадр всё равно декодируется — из тех байт, что случайно оказались рядом",
+    "BM32": "Счётчик ошибок передачи не растёт, и узел, который не может передавать, никогда не уходит в bus-off",
+    "BM33": "Bus-off наступает в десять раз позже, чем велит стандарт замолчать",
+    "BM34": "Арбитраж наоборот: шину выигрывает наименее срочный идентификатор",
+    "BM35": "Диагностическая сессия не истекает, и сканер, выдернутый на полпути, оставляет блок разблокированным",
+    "BM36": "Ключи можно подбирать без ограничений, на скорости шины",
+    "BM37": "Сегменты не по порядку склеиваются так, будто пришли по порядку"
+  },
+  "tests": {
+    "test_a_whole_run_stays_inside_its_budget": "На целом прогоне ни одну ячейку не увели за линию, и контактор ни разу не понадобился",
+    "test_a_careless_charger_is_what_the_contactor_is_for": "Зарядка, которая держит давно не услышанный лимит, догоняет ячейку до потолка",
+    "test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out": "Зарядку, которая не слушает ничего, останавливают — и это не стоит девяноста срабатываний",
+    "test_a_pack_below_freezing_is_offered_nothing_until_it_thaws": "Литий-железо-фосфат ниже нуля не заряжают, и лимит равен нулю, пока пакет не согреется",
+    "test_a_pack_in_the_middle_of_its_window_is_offered_everything": "Когда все ячейки далеко внутри своих пределов, BMS не просит снижать ничего",
+    "test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage": "От напряжения сбавления до напряжения «полна» лимит идёт прямой линией в ноль",
+    "test_the_full_voltage_sits_below_the_ceiling_on_purpose": "Лимит доходит до нуля на сто милливольт раньше напряжения, которое размыкает контактор",
+    "test_the_published_charge_voltage_is_the_full_line_and_not_the_ceiling": "Четвёртое число в кадре — напряжение, и CV-зарядка будет сидеть на нём сутками",
+    "test_a_cell_at_the_full_line_ends_the_charge_but_not_the_discharge": "Полный пакет можно разряжать: «полна» — причина прекратить заряд, а не перестать работать",
+    "test_the_discharge_limit_also_stops_short_of_its_hard_floor": "На пути вниз есть такой же запас — которого не было до находки BC-2",
+    "test_a_cold_pack_is_not_charged_at_all": "Ниже нуля лимит заряда равен нулю, потому что заряд холодной ячейки покрывает её литием",
+    "test_a_warm_pack_is_derated_rather_than_stopped": "Между температурой снижения и максимумом оба лимита падают пропорционально",
+    "test_each_hard_fault_opens_the_contactor_and_publishes_zero": "Любая из пяти жёстких аварий останавливает всё: оба лимита в ноль, контактор размыкается",
+    "test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again": "Вернуться под потолок мало: ячейка должна успокоиться и остаться спокойной",
+    "test_the_bms_stops_re_closing_after_a_few_trips_in_a_row": "Три аварии без спокойного промежутка запирают контактор разомкнутым: находка BC-1",
+    "test_a_quiet_sensor_is_not_a_safe_sensor": "Показание старше полусекунды — не показание, и BMS останавливается, а не надеется",
+    "test_a_cell_above_the_recovery_line_keeps_the_contactor_open": "Авария снимается, только когда ячейка действительно опустилась, а не просто ушла под потолок",
+    "test_the_quiet_period_starts_again_every_time_the_trouble_comes_back": "Четыре секунды покоя, одно плохое показание, ещё четыре — это не девять секунд покоя",
+    "test_three_trips_in_quick_succession_reach_the_lockout": "Срабатывания прощаются лишь после того, как пакет побыл здоровым, а не сразу",
+    "test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven": "Вторая половина того же правила: блокировка — за повторяющуюся беду, а не за плохую неделю",
+    "test_a_charger_never_asks_for_more_than_it_was_allowed": "Сколько бы она ни хотела, ток устанавливается на последнем услышанном лимите",
+    "test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s": "Потолок — меньшее из двух: зарядка на 100 А не воспользуется разрешением в 150 А",
+    "test_a_limit_that_has_not_been_heard_lately_means_zero": "После окна доверия тишина означает нулевой лимит, а не последнее понравившееся число",
+    "test_zero_means_stop_and_not_unlimited": "Нулевой лимит заряда — самое важное число в шине, и означает он ноль",
+    "test_an_inverter_drawing_from_the_pack_obeys_the_other_limit": "Разряжающего потребителя держит лимит разряда, а лимит заряда к нему не относится",
+    "test_a_charger_comes_down_faster_than_it_goes_up": "Сглаживаются оба направления, но то, которое бережёт ячейки, — быстрее",
+    "test_the_careless_charger_does_exactly_the_wrong_thing": "Зарядка, написанная без таймаута, держит последний лимит вечно — вот как это выглядит",
+    "test_every_message_is_laid_out_exactly_as_the_dbc_says": "Каждое сообщение кодируется в те же байты, что и cantools из опубликованного DBC",
+    "test_the_two_agree_on_values_nobody_would_think_to_try": "На сгенерированных значениях, включая крайние для каждого сигнала, раскладки не расходятся",
+    "test_a_signal_written_the_other_way_round_lands_in_different_bytes": "Motorola и Intel кладут одно и то же число в разные места — в этом вся опасность",
+    "test_a_negative_current_survives_the_wire": "Разряд — отрицательное число в знаковом сигнале, и возвращается он отрицательным",
+    "test_a_temperature_in_kelvin_comes_back_in_degrees": "Кадр по ячейкам шлёт кельвины, как и многие настоящие пакеты; смещение их снимает",
+    "test_a_frame_of_the_wrong_length_is_refused_rather_than_guessed_at": "Семь байт там, где ждут восемь, — ошибка, а не шесть хороших сигналов и пожатие плечами",
+    "test_a_value_too_big_for_its_signal_is_clipped_not_wrapped": "Лимит в 900 А не влезает и не должен вернуться маленьким отрицательным числом",
+    "test_a_frame_that_is_sent_is_a_frame_that_arrives": "На здоровой шине опубликованный BMS лимит и есть лимит, который декодировала зарядка",
+    "test_every_frame_the_bms_sends_decodes_to_what_the_pack_was_doing": "Кадр измерений несёт настоящие напряжение и ток пакета, а не округлённую догадку",
+    "test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many": "Потерю каждого седьмого кадра пережить можно, и набор сообщает цену, а не прячет её",
+    "test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out": "Когда BMS перестали слышать, единственное безопасное чтение шины — нулевой лимит",
+    "test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus": "Восемь к счётчику за неудачную передачу, предупреждение на 96 и bus-off на 256",
+    "test_a_node_that_went_bus_off_comes_back_by_itself": "Восстановление автоматическое после паузы, и счётчик ошибок начинает с нуля",
+    "test_the_lower_identifier_wins_the_bus": "Два узла, начавшие в один миг, не сталкиваются: первым идёт меньший идентификатор",
+    "test_a_server_answers_the_default_session_without_being_asked_twice": "Сессия по умолчанию — то, куда приходит сканер, и чтение данных там работает",
+    "test_every_identifier_the_server_claims_to_have_can_be_read": "Каждый идентификатор отвечает положительно и с данными — иначе его не следовало объявлять",
+    "test_an_identifier_that_does_not_exist_is_refused_with_the_right_code": "Запрос того, чего у сервера нет, — это «вне диапазона», а не молчание",
+    "test_every_way_of_asking_wrongly_has_its_own_answer": "Код отрицательного ответа говорит, что было не так, — этим UDS и отличается от пожатия плечами",
+    "test_writing_needs_the_extended_session_and_then_a_key": "Сервисное значение нельзя записать из сессии по умолчанию и до того, как открыт замок",
+    "test_the_wrong_key_is_refused_and_counted": "Три неверных ключа — и сервер на время перестаёт отвечать на этот вопрос",
+    "test_a_session_that_times_out_locks_the_door_behind_it": "Пять секунд без единого слова — и сервер снова в сессии по умолчанию и заперт",
+    "test_tester_present_can_be_told_not_to_answer": "С установленным битом подавления ответа нет вовсе, и это не то же самое, что «нет ответа»",
+    "test_a_fault_in_the_pack_becomes_a_fault_code": "Ячейка выше потолка — это сохранённый код со статусным байтом, читаемый по маске",
+    "test_clearing_a_code_whose_fault_is_still_there_brings_it_straight_back": "Стирание кодов — диагностический шаг, а не ремонт, и серверу нельзя делать вид, что иначе",
+    "test_a_short_message_crosses_the_bus_in_one_frame": "Семь байт и меньше не нуждаются в сегментации, а длина живёт в первом полубайте",
+    "test_a_long_message_is_cut_up_and_put_back_together": "Ответ с кодами длиннее семи байт едет первым кадром и последовательными",
+    "test_a_consecutive_frame_out_of_order_is_an_error_and_not_a_guess": "Пропавший кадр в середине нельзя заштопать: сообщение сломано, и об этом надо сказать",
+    "test_a_published_limit_is_never_outside_what_the_pack_is_rated_for": "Что бы ни говорили датчики, оба лимита лежат между нулём и паспортом пакета",
+    "test_a_cell_at_or_past_the_full_line_is_never_offered_charge": "Нет такого показания, при котором заряжали бы уже полную ячейку",
+    "test_a_pack_below_freezing_is_never_offered_charge": "Холод — абсолютное правило, а не снижение: ниже нуля ответ равен нулю",
+    "test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits": "Если что-то вышло за жёсткое окно, не предлагается ничего ни в одну сторону",
+    "test_a_charger_never_draws_more_than_the_last_limit_it_heard": "На любой последовательности лимитов ток ниже действующего или уже спускается к нему",
+    "test_the_diagnostic_server_answers_anything_without_falling_over": "Любые байты получают положительный ответ или отрицательный с кодом — но не исключение",
+    "test_the_memory_link_and_python_can_agree_decision_for_decision": "Проигранный через собственную шину python-can, тот же заряд даёт те же числа",
+    "test_python_can_really_carries_the_bytes_we_think_it_does": "Что уходит в python-can, то и возвращается — байт в байт и с целым идентификатором",
+    "test_a_real_socketcan_interface_carries_the_same_charge": "На интерфейсе vcan ядра кадры настоящие, а результат тот же"
+  },
+  "steps": [
+    [
+      "a pack at half charge, at room temperature",
+      "пакет заряжен наполовину, комнатная температура"
+    ],
+    [
+      "a pack in the middle of its range",
+      "пакет в середине своего диапазона"
+    ],
+    [
+      "play the run: top-up",
+      "прогон: дозарядка"
+    ],
+    [
+      "play the run: imbalanced",
+      "прогон: разбалансированный пакет"
+    ],
+    [
+      "play the run: cold-morning",
+      "прогон: морозное утро"
+    ],
+    [
+      "play the run: hot-afternoon",
+      "прогон: жаркий день"
+    ],
+    [
+      "play the run: lossy-bus",
+      "прогон: шина теряет кадры"
+    ],
+    [
+      "play the run: quiet-bus",
+      "прогон: шина замолчала"
+    ],
+    [
+      "play the run: empty",
+      "прогон: разряд досуха"
+    ],
+    [
+      "no cell went past the voltage the BMS calls full",
+      "ни одна ячейка не ушла за напряжение, которое BMS считает полным"
+    ],
+    [
+      "and no cell came near either hard limit",
+      "и ни одна ячейка не приблизилась ни к одному жёсткому пределу"
+    ],
+    [
+      "the contactor did not have to save anybody",
+      "контактору никого не пришлось спасать"
+    ],
+    [
+      "the current that flowed was current the BMS still allowed",
+      "тёкший ток был током, который BMS ещё разрешала"
+    ],
+    [
+      "the bus goes quiet for two and a half minutes",
+      "шина молчит две с половиной минуты"
+    ],
+    [
+      "the bus goes quiet for two minutes while a careful charger is charging",
+      "шина молчит две минуты, пока заряжает аккуратная зарядка"
+    ],
+    [
+      "the same two minutes of silence, with a charger that keeps the last limit for ever",
+      "те же две минуты тишины, но с зарядкой, которая держит последний лимит вечно"
+    ],
+    [
+      "it pushes a cell past the full line, and the contactor has to open",
+      "она уводит ячейку за линию «полна», и контактору приходится разомкнуться"
+    ],
+    [
+      "the careful one, in the same silence, allows nothing",
+      "аккуратная в той же тишине не разрешает ничего"
+    ],
+    [
+      "the careless one pushes orders of magnitude more current than it was allowed",
+      "безответственная толкает на порядки больше тока, чем ей разрешили"
+    ],
+    [
+      "the careful one does none of that, on the same bus, in the same fault",
+      "аккуратная ничего такого не делает — та же шина, та же авария"
+    ],
+    [
+      "a charger asks for 220 A and ignores every limit it is sent",
+      "зарядка просит 220 А и игнорирует любой присланный лимит"
+    ],
+    [
+      "the contactor opens, and the pack is protected",
+      "контактор размыкается, и пакет защищён"
+    ],
+    [
+      "the BMS stops trying to re-close after a few attempts, as finding BC-1 required",
+      "после нескольких попыток BMS перестаёт замыкаться обратно — этого потребовала находка BC-1"
+    ],
+    [
+      "six below, warming through the morning",
+      "минус шесть, и за утро теплеет"
+    ],
+    [
+      "while any cell is below freezing, the charge limit is exactly zero",
+      "пока хотя бы одна ячейка ниже нуля, лимит заряда равен ровно нулю"
+    ],
+    [
+      "once the pack is above freezing it charges normally",
+      "как только пакет выше нуля, он заряжается нормально"
+    ],
+    [
+      "and almost nothing reaches the pack while that is going on",
+      "и за всё это время в пакет почти ничего не попадает"
+    ],
+    [
+      "but no cell is pushed past the line, because the charger still hears often enough",
+      "но ни одну ячейку не уводят за линию, потому что зарядка слышит достаточно часто"
+    ],
+    [
+      "fifteen per cent of frames are lost during a charge near the top",
+      "пятнадцать процентов кадров теряются при заряде у верхней границы"
+    ],
+    [
+      "it costs something",
+      "это чего-то стоит"
+    ],
+    [
+      "the fullest cell reads 3.4000 V",
+      "самая полная ячейка показывает 3,4000 В"
+    ],
+    [
+      "the fullest cell reads 3.4375 V",
+      "самая полная ячейка показывает 3,4375 В"
+    ],
+    [
+      "the fullest cell reads 3.4750 V",
+      "самая полная ячейка показывает 3,4750 В"
+    ],
+    [
+      "the fullest cell reads 3.5125 V",
+      "самая полная ячейка показывает 3,5125 В"
+    ],
+    [
+      "the fullest cell reads 3.5500 V",
+      "самая полная ячейка показывает 3,5500 В"
+    ],
+    [
+      "the line the charger is steered to, against the line that trips the fault",
+      "линия, к которой ведут зарядку, против линии, которая поднимает аварию"
+    ],
+    [
+      "the fullest cell is at the full line",
+      "самая полная ячейка на линии «полна»"
+    ],
+    [
+      "a cell at the empty line is offered nothing",
+      "ячейке на линии «пуста» не предлагают ничего"
+    ],
+    [
+      "the discharge limit reaches zero above the floor, not at it",
+      "лимит разряда доходит до нуля выше предела, а не на нём"
+    ],
+    [
+      "the coldest cell is at -0.1 °C",
+      "самая холодная ячейка на −0,1 °C"
+    ],
+    [
+      "the coldest cell is at -5.0 °C",
+      "самая холодная ячейка на −5,0 °C"
+    ],
+    [
+      "the coldest cell is at -20.0 °C",
+      "самая холодная ячейка на −20,0 °C"
+    ],
+    [
+      "but a cold pack may still be discharged, which is why the two limits are separate",
+      "но холодный пакет можно разряжать — поэтому лимиты и раздельные"
+    ],
+    [
+      "the warmest cell is at 50 °C, halfway to the limit",
+      "самая тёплая ячейка на 50 °C — полпути до предела"
+    ],
+    [
+      "the reading shows a cell over its ceiling",
+      "показание: ячейка выше своего потолка"
+    ],
+    [
+      "the reading shows a cell under its floor",
+      "показание: ячейка ниже своего предела"
+    ],
+    [
+      "the reading shows a pack too hot",
+      "показание: пакет перегрет"
+    ],
+    [
+      "the reading shows more current than it is rated for",
+      "показание: тока больше, чем по паспорту"
+    ],
+    [
+      "the reading shows sensors that have gone quiet",
+      "показание: датчики замолчали"
+    ],
+    [
+      "a cell goes over the ceiling",
+      "ячейка уходит выше потолка"
+    ],
+    [
+      "it comes back to just under the ceiling: still open, because that is not settled",
+      "она возвращается чуть ниже потолка: всё ещё разомкнут, потому что это не «успокоилась»"
+    ],
+    [
+      "it settles well below, but not for long enough yet",
+      "она опускается заметно ниже, но пока недостаточно долго"
+    ],
+    [
+      "after 5 s of calm the contactor closes again",
+      "после 5 с покоя контактор снова замыкается"
+    ],
+    [
+      "trip, recover, trip, recover, trip — all within a minute",
+      "срабатывание, восстановление, срабатывание, восстановление, срабатывание — всё за минуту"
+    ],
+    [
+      "the contactor stays open now, however calm the pack looks",
+      "теперь контактор остаётся разомкнутым, как бы спокойно ни выглядел пакет"
+    ],
+    [
+      "and only after 300 s does it try again",
+      "и только через 300 с он пробует снова"
+    ],
+    [
+      "the last measurement is 0.4 s old: still in date",
+      "последнему измерению 0,4 с: ещё свежее"
+    ],
+    [
+      "0.6 s old: the contactor opens",
+      "0,6 с: контактор размыкается"
+    ],
+    [
+      "a faulted pack publishes zero volts as well as zero amps",
+      "аварийный пакет публикует и ноль вольт, и ноль ампер"
+    ],
+    [
+      "the published voltage is the full line, not the hard ceiling",
+      "опубликованное напряжение — линия «полна», а не жёсткий потолок"
+    ],
+    [
+      "and the margin between them, which is what a CV charger would have eaten",
+      "и запас между ними — именно его съела бы CV-зарядка"
+    ],
+    [
+      "it wants 100 A; the BMS allows 50 A",
+      "она хочет 100 А, BMS разрешает 50 А"
+    ],
+    [
+      "the BMS allows 150 A; the hardware can do 100 A",
+      "BMS разрешает 150 А, железо умеет 100 А"
+    ],
+    [
+      "the BMS allows 80 A out and 0 A in",
+      "BMS разрешает 80 А наружу и 0 А внутрь"
+    ],
+    [
+      "50 A is heard every hundred milliseconds, and obeyed",
+      "50 А слышно каждые сто миллисекунд, и им подчиняются"
+    ],
+    [
+      "then nothing more is heard for longer than the 0.4 s window",
+      "потом ничего не слышно дольше окна в 0,4 с"
+    ],
+    [
+      "and the current is taken off within a second",
+      "и ток снимается в течение секунды"
+    ],
+    [
+      "the BMS publishes a charge limit of 0 A, over and over",
+      "BMS раз за разом публикует лимит заряда 0 А"
+    ],
+    [
+      "one second of rising, from nothing",
+      "секунда подъёма с нуля"
+    ],
+    [
+      "let it reach the full 100 A",
+      "дадим ей дойти до полных 100 А"
+    ],
+    [
+      "then the limit goes to zero: one second of falling",
+      "затем лимит уходит в ноль: секунда спуска"
+    ],
+    [
+      "it hears 50 A once, and then nothing for a minute",
+      "она слышит 50 А один раз, а потом минуту ничего"
+    ],
+    [
+      "BMS_Limits: encode the same values both ways",
+      "BMS_Limits: кодируем одни и те же значения обоими способами"
+    ],
+    [
+      "BMS_Soc: encode the same values both ways",
+      "BMS_Soc: кодируем одни и те же значения обоими способами"
+    ],
+    [
+      "BMS_Measurements: encode the same values both ways",
+      "BMS_Measurements: кодируем одни и те же значения обоими способами"
+    ],
+    [
+      "BMS_Alarms: encode the same values both ways",
+      "BMS_Alarms: кодируем одни и те же значения обоими способами"
+    ],
+    [
+      "BMS_CellDetail: encode the same values both ways",
+      "BMS_CellDetail: кодируем одни и те же значения обоими способами"
+    ],
+    [
+      "CONSUMER_Status: encode the same values both ways",
+      "CONSUMER_Status: кодируем одни и те же значения обоими способами"
+    ],
+    [
+      "and decoding my own bytes gives the values back",
+      "и декодирование собственных байт возвращает значения"
+    ],
+    [
+      "the alarm flags are big-endian; the charge limit is little-endian",
+      "флаги аварий — big-endian, лимит заряда — little-endian"
+    ],
+    [
+      "the pack is giving 123.4 A",
+      "пакет отдаёт 123,4 А"
+    ],
+    [
+      "minus twelve degrees goes out as 261",
+      "минус двенадцать градусов уходят как 261"
+    ],
+    [
+      "ask for 9000 A in a signal that holds 3276.7",
+      "просим 9000 А в сигнале, который держит 3276,7"
+    ],
+    [
+      "a six byte response",
+      "ответ в шесть байт"
+    ],
+    [
+      "send a limits frame and read it back off the bus",
+      "отправляем кадр лимитов и читаем его обратно из шины"
+    ],
+    [
+      "read the measurements frame off the wire",
+      "читаем кадр измерений из шины"
+    ],
+    [
+      "send into a bus that is not carrying anything",
+      "отправляем в шину, которая ничего не несёт"
+    ],
+    [
+      "keep going, and the controller takes itself off the bus",
+      "продолжаем — и контроллер сам уходит из шины"
+    ],
+    [
+      "after a second of quiet, the node is allowed back",
+      "через секунду тишины узел снова допускается"
+    ],
+    [
+      "the charger and the BMS both send at the same instant",
+      "зарядка и BMS отправляют в один и тот же миг"
+    ],
+    [
+      "read the pack voltage, with no session control at all",
+      "читаем напряжение пакета вообще без управления сессией"
+    ],
+    [
+      "read the state of charge (0x0101)",
+      "читаем заряд в процентах (0x0101)"
+    ],
+    [
+      "read the fullest cell in millivolts (0x0102)",
+      "читаем самую полную ячейку в милливольтах (0x0102)"
+    ],
+    [
+      "read the warmest cell (0x0103)",
+      "читаем самую тёплую ячейку (0x0103)"
+    ],
+    [
+      "read the charge current cap (0x0200)",
+      "читаем предел тока заряда (0x0200)"
+    ],
+    [
+      "read the serial number (0xf190)",
+      "читаем серийный номер (0xf190)"
+    ],
+    [
+      "read an identifier nobody implemented",
+      "читаем идентификатор, которого никто не реализовал"
+    ],
+    [
+      "send 10",
+      "отправляем 10"
+    ],
+    [
+      "send 10 7f",
+      "отправляем 10 7f"
+    ],
+    [
+      "send 22 01",
+      "отправляем 22 01"
+    ],
+    [
+      "send 19 01 ff",
+      "отправляем 19 01 ff"
+    ],
+    [
+      "send 31 01",
+      "отправляем 31 01"
+    ],
+    [
+      "write from the default session",
+      "запись из сессии по умолчанию"
+    ],
+    [
+      "move to the extended session and try again, still locked",
+      "переходим в расширенную сессию и пробуем снова — всё ещё заперто"
+    ],
+    [
+      "unlock with the key for the seed, and the write lands",
+      "открываем ключом к зерну, и запись проходит"
+    ],
+    [
+      "two wrong keys: invalid key, twice",
+      "два неверных ключа: дважды «неверный ключ»"
+    ],
+    [
+      "the third is the last one",
+      "третий — последний"
+    ],
+    [
+      "and now even asking for a seed is refused until the delay has passed",
+      "и теперь даже запрос зерна отклоняется, пока не пройдёт задержка"
+    ],
+    [
+      "the tester stays present through the delay, or it loses the session as well",
+      "сканер остаётся на связи всю задержку, иначе потеряет и сессию"
+    ],
+    [
+      "and a tester that went away instead comes back to a locked default session",
+      "а сканер, который ушёл, вернётся в запертую сессию по умолчанию"
+    ],
+    [
+      "tester present keeps the session alive",
+      "«сканер на связи» поддерживает сессию"
+    ],
+    [
+      "but 5 s of silence ends it",
+      "но 5 с тишины её заканчивают"
+    ],
+    [
+      "tester present with the suppress bit",
+      "«сканер на связи» с битом подавления"
+    ],
+    [
+      "a write while the tester is present",
+      "запись, пока сканер на связи"
+    ],
+    [
+      "the BMS reports a cell over its ceiling",
+      "BMS сообщает о ячейке выше потолка"
+    ],
+    [
+      "read the stored codes",
+      "читаем сохранённые коды"
+    ],
+    [
+      "clear all codes while the cell is still over its ceiling",
+      "стираем все коды, пока ячейка ещё выше потолка"
+    ],
+    [
+      "the fault goes away, and now clearing works",
+      "авария уходит, и теперь стирание работает"
+    ],
+    [
+      "thirty bytes out",
+      "тридцать байт наружу"
+    ],
+    [
+      "and the same thirty bytes come back",
+      "и те же тридцать байт возвращаются"
+    ],
+    [
+      "drop the second consecutive frame",
+      "теряем второй последовательный кадр"
+    ],
+    [
+      "and each reads back as what was written",
+      "и каждое читается обратно тем, чем записано"
+    ],
+    [
+      "play two minutes of a top-up over the memory link",
+      "проигрываем две минуты дозарядки через шину в памяти"
+    ],
+    [
+      "and the same two minutes over python-can",
+      "и те же две минуты через python-can"
+    ],
+    [
+      "every sampled limit is identical, and so is the energy",
+      "каждый снятый лимит совпадает, и энергия тоже"
+    ],
+    [
+      "one turn of the loop",
+      "один оборот цикла"
+    ],
+    [
+      "0x1234 little-endian",
+      "0x1234 little-endian"
+    ],
+    [
+      "0x1234 big-endian",
+      "0x1234 big-endian"
+    ],
+    [
+      "allowed",
+      "разрешено"
+    ],
+    [
+      "allowed 0.3 s after the last frame",
+      "разрешено через 0,3 с после последнего кадра"
+    ],
+    [
+      "allowed 0.5 s after the last frame",
+      "разрешено через 0,5 с после последнего кадра"
+    ],
+    [
+      "allowed a minute later",
+      "разрешено минуту спустя"
+    ],
+    [
+      "bus off",
+      "bus-off"
+    ],
+    [
+      "by cantools",
+      "по cantools"
+    ],
+    [
+      "by hand",
+      "вручную"
+    ],
+    [
+      "careful: over the published limit",
+      "аккуратная: сверх опубликованного лимита"
+    ],
+    [
+      "careful: past the full line",
+      "аккуратная: за линию «полна»"
+    ],
+    [
+      "careless: contactor operations",
+      "безответственная: срабатываний контактора"
+    ],
+    [
+      "careless: over the published limit",
+      "безответственная: сверх опубликованного лимита"
+    ],
+    [
+      "careless: past the full line",
+      "безответственная: за линию «полна»"
+    ],
+    [
+      "charge limit",
+      "лимит заряда"
+    ],
+    [
+      "charge voltage",
+      "напряжение заряда"
+    ],
+    [
+      "code",
+      "код"
+    ],
+    [
+      "codes after clearing",
+      "коды после стирания"
+    ],
+    [
+      "contactor opens at",
+      "контактор размыкается на"
+    ],
+    [
+      "contactor operations",
+      "срабатываний контактора"
+    ],
+    [
+      "discharge limit",
+      "лимит разряда"
+    ],
+    [
+      "drawn",
+      "взято"
+    ],
+    [
+      "fault",
+      "авария"
+    ],
+    [
+      "fell by",
+      "упало на"
+    ],
+    [
+      "first frame",
+      "первый кадр"
+    ],
+    [
+      "flow control from the other side",
+      "управление потоком с той стороны"
+    ],
+    [
+      "frames",
+      "кадров"
+    ],
+    [
+      "frames dropped",
+      "кадров потеряно"
+    ],
+    [
+      "heard",
+      "услышано"
+    ],
+    [
+      "highest cell",
+      "самая высокая ячейка"
+    ],
+    [
+      "into the pack",
+      "в пакет"
+    ],
+    [
+      "into the pack by the end",
+      "в пакет к концу"
+    ],
+    [
+      "key",
+      "ключ"
+    ],
+    [
+      "locked until",
+      "заперто до"
+    ],
+    [
+      "lowest cell",
+      "самая низкая ячейка"
+    ],
+    [
+      "margin",
+      "запас"
+    ],
+    [
+      "meaning",
+      "значение"
+    ],
+    [
+      "means",
+      "означает"
+    ],
+    [
+      "of the maximum",
+      "от максимума"
+    ],
+    [
+      "on the wire",
+      "в шине"
+    ],
+    [
+      "order on the wire",
+      "порядок в шине"
+    ],
+    [
+      "out of the pack",
+      "из пакета"
+    ],
+    [
+      "over the published limit",
+      "сверх опубликованного лимита"
+    ],
+    [
+      "over the published limit, clean",
+      "сверх опубликованного лимита, чистая шина"
+    ],
+    [
+      "over the published limit, lossy",
+      "сверх опубликованного лимита, с потерями"
+    ],
+    [
+      "over what the charger heard",
+      "сверх услышанного зарядкой"
+    ],
+    [
+      "pack current on the wire",
+      "ток пакета в шине"
+    ],
+    [
+      "pack voltage",
+      "напряжение пакета"
+    ],
+    [
+      "pack voltage on the wire",
+      "напряжение пакета в шине"
+    ],
+    [
+      "past the full line",
+      "за линию «полна»"
+    ],
+    [
+      "published",
+      "опубликовано"
+    ],
+    [
+      "published limits sampled",
+      "снято опубликованных лимитов"
+    ],
+    [
+      "raw",
+      "сырое значение"
+    ],
+    [
+      "read back",
+      "прочитано обратно"
+    ],
+    [
+      "received",
+      "принято"
+    ],
+    [
+      "response",
+      "ответ"
+    ],
+    [
+      "rose by",
+      "выросло на"
+    ],
+    [
+      "samples below freezing",
+      "отсчётов ниже нуля"
+    ],
+    [
+      "seconds with no limit in force",
+      "секунд без действующего лимита"
+    ],
+    [
+      "seed",
+      "зерно"
+    ],
+    [
+      "sent",
+      "отправлено"
+    ],
+    [
+      "that is per cell",
+      "это на ячейку"
+    ],
+    [
+      "transmit error counter",
+      "счётчик ошибок передачи"
+    ],
+    [
+      "trips in a row",
+      "срабатываний подряд"
+    ],
+    [
+      "wanted",
+      "ожидалось"
+    ],
+    [
+      "zero charge at",
+      "ноль заряда на"
+    ],
+    [
+      "zero discharge at",
+      "ноль разряда на"
+    ]
+  ]
+}

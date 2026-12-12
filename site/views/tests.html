@@ -1,0 +1,38 @@
+<section class="view" id="view-tests">
+  <h2><span class="en">The last test run, replayed</span><span class="ru">Последний прогон тестов, шаг за шагом</span></h2>
+  <p class="lead">
+    <span class="en"
+      >Every check is one sentence. Open one to see the steps it took and the numbers it measured in amps, millivolts
+      and amp-seconds — because on this project the number is the finding, and the tick beside it is only the
+      summary.</span
+    >
+    <span class="ru"
+      >Каждая проверка — одно предложение. Откройте её, чтобы увидеть шаги и измеренные числа в амперах,
+      милливольтах и ампер-секундах: здесь число и есть вывод, а галочка рядом — лишь его итог.</span
+    >
+  </p>
+
+  <h3><span class="en">The same tests, three ways of carrying a frame</span><span class="ru">Те же тесты, три способа донести кадр</span></h3>
+  <div class="linkcards" id="tests-links"></div>
+  <p class="small muted">
+    <span class="en"
+      >The law does not depend on the wire its numbers travel down, so the checks that are about the law run once.
+      The ones that are about the wire run everywhere, and one of them replays two minutes of charging through the
+      memory bus and python-can and compares them decision by decision.</span
+    >
+    <span class="ru"
+      >Закон не зависит от провода, по которому идут его числа, поэтому проверки про закон выполняются один раз.
+      Проверки про шину идут везде, и одна из них проигрывает две минуты заряда через шину в памяти и через
+      python-can и сверяет решения одно за другим.</span
+    >
+  </p>
+
+  <div class="row" style="justify-content: space-between">
+    <h3><span class="en">All checks by topic</span><span class="ru">Все проверки по темам</span></h3>
+    <input class="search" id="tests-search" type="search" autocomplete="off" aria-label="Search checks" />
+  </div>
+  <div id="tests-suites"></div>
+  <p class="muted" id="tests-none" hidden>
+    <span class="en">No check matches the search.</span><span class="ru">По запросу ничего не найдено.</span>
+  </p>
+</section>

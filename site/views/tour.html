@@ -1,0 +1,127 @@
+<section class="view" id="view-tour">
+  <h2><span class="en">What this is, in two minutes</span><span class="ru">Что это, за две минуты</span></h2>
+  <p class="lead">
+    <span class="en"
+      >A big lithium battery — in a car, in a cellar next to a solar inverter, in a forklift — cannot be charged like
+      a phone. Push current into a cell that is already full and it is damaged; push current into a frozen one and
+      metal plates onto the inside of it and never comes off. So every pack has a management board, a BMS, whose
+      whole job is to know where the cells are and to say how much current they will take. It says it on a wire, a
+      few times a second, as two numbers.</span
+    >
+    <span class="ru"
+      >Большая литиевая батарея — в машине, в подвале рядом с солнечным инвертором, в погрузчике — заряжается не так,
+      как телефон. Если толкать ток в уже полную ячейку, она деградирует; если в замёрзшую — металл осаждается
+      внутри и обратно уже не уходит. Поэтому у каждого пакета есть плата управления, BMS, и вся её работа — знать,
+      где находятся ячейки, и сообщать, сколько тока они примут. Сообщает она это по шине, несколько раз в секунду,
+      двумя числами.</span
+    >
+  </p>
+  <p class="lead">
+    <span class="en"
+      >And then nothing makes anyone obey. The charger on the other end of that wire is a separate box, often from a
+      separate company, and the only thing that can physically stop the current is a contactor inside the pack — a
+      relay the size of a fist that protects the cells and, in the same instant, switches the house off. This project
+      is a model of that pair and a test suite that measures, in amp-seconds and millivolts, what it costs when one
+      of them stops listening.</span
+    >
+    <span class="ru"
+      >И никто никого не обязывает слушаться. Зарядка на другом конце шины — отдельная коробка, часто другого
+      производителя, и единственное, что физически может прервать ток, — контактор внутри пакета: реле размером с
+      кулак, которое спасает ячейки и в тот же миг выключает дом. Этот проект — модель такой пары и набор тестов,
+      измеряющий в ампер-секундах и милливольтах, во что обходится, когда одна из сторон перестаёт слушать.</span
+    >
+  </p>
+
+  <h3><span class="en">The law, in one picture</span><span class="ru">Закон в одной картинке</span></h3>
+  <p>
+    <span class="en"
+      >Move the cell and the thermometer. The two numbers on the right are what the BMS would publish at that
+      moment, decided here in your browser by a second implementation of the same law — the one held, number for
+      number, against what the Python decided when the tests ran.</span
+    >
+    <span class="ru"
+      >Подвигайте ячейку и термометр. Два числа справа — то, что BMS опубликовала бы в этот момент; их считает прямо
+      в браузере вторая реализация того же закона — та, которую число за числом сверяют с решениями Python во время
+      прогона тестов.</span
+    >
+  </p>
+
+  <div class="law">
+    <div class="lawwindow" id="tour-window"></div>
+    <div class="lawcontrols">
+      <label class="slider">
+        <span id="tour-hi-label"></span>
+        <input type="range" id="tour-hi" min="2450" max="3700" step="5" value="3320" />
+      </label>
+      <label class="slider">
+        <span id="tour-lo-label"></span>
+        <input type="range" id="tour-lo" min="2450" max="3700" step="5" value="3290" />
+      </label>
+      <label class="slider">
+        <span id="tour-temp-label"></span>
+        <input type="range" id="tour-temp" min="-25" max="70" step="1" value="24" />
+      </label>
+      <label class="check">
+        <input type="checkbox" id="tour-stale" />
+        <span class="en">the sensors have gone quiet</span><span class="ru">датчики замолчали</span>
+      </label>
+      <div class="presets" id="tour-presets"></div>
+    </div>
+    <div class="lawout" id="tour-out"></div>
+  </div>
+
+  <h3><span class="en">Why a limit always arrives late</span><span class="ru">Почему лимит всегда приходит с опозданием</span></h3>
+  <p>
+    <span class="en"
+      >This is the part that cannot be designed away. The BMS publishes on a cycle; the frame takes time on the wire;
+      the charger's power stage can only move its current so fast. Between deciding and obeying there is always
+      current that the BMS has already forbidden — and that is a quantity, not a feeling. Set the three numbers and
+      see the bill.</span
+    >
+    <span class="ru"
+      >Вот то, что никаким проектированием не убрать. BMS публикует с периодом; кадр идёт по шине не мгновенно;
+      силовая часть зарядки умеет менять ток лишь с ограниченной скоростью. Между решением и подчинением всегда есть
+      ток, который BMS уже запретила, — и это величина, а не ощущение. Задайте три числа и посмотрите счёт.</span
+    >
+  </p>
+  <div class="late">
+    <div class="latecontrols">
+      <label class="slider">
+        <span id="tour-cycle-label"></span>
+        <input type="range" id="tour-cycle" min="20" max="1000" step="10" value="100" />
+      </label>
+      <label class="slider">
+        <span id="tour-ramp-label"></span>
+        <input type="range" id="tour-ramp" min="5" max="300" step="5" value="80" />
+      </label>
+      <label class="slider">
+        <span id="tour-from-label"></span>
+        <input type="range" id="tour-from" min="10" max="150" step="5" value="100" />
+      </label>
+    </div>
+    <div class="latechart" id="tour-late"></div>
+    <div class="lateout" id="tour-lateout"></div>
+  </div>
+
+  <h3><span class="en">What the suite measures</span><span class="ru">Что измеряет набор</span></h3>
+  <p>
+    <span class="en"
+      >Not flags. A test that asserts a flag was set proves the code set a flag. These three are in units an engineer
+      would defend in front of a warranty claim, and every run in this project is held to a budget in all three.</span
+    >
+    <span class="ru"
+      >Не флаги. Тест, проверяющий, что флаг выставлен, доказывает лишь то, что код выставил флаг. Эти три — в
+      единицах, которые инженер защитит перед гарантийным отделом, и каждый прогон в проекте держится в бюджете по
+      всем трём.</span
+    >
+  </p>
+  <div class="tiles" id="tour-measures"></div>
+
+  <h3><span class="en">Three things measurement found</span><span class="ru">Три находки, которые дало измерение</span></h3>
+  <div class="findings" id="tour-findings"></div>
+
+  <h3><span class="en">How much of it is proved</span><span class="ru">Насколько это доказано</span></h3>
+  <div class="tiles" id="tour-numbers"></div>
+  <div class="dots" id="tour-dots" aria-hidden="true"></div>
+  <p class="note" id="tour-hunt"></p>
+</section>

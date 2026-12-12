@@ -1,0 +1,82 @@
+<section class="view" id="view-diag">
+  <h2><span class="en">The tester a workshop plugs in</span><span class="ru">Сканер, который подключает сервис</span></h2>
+  <p class="lead">
+    <span class="en"
+      >When a pack comes back under warranty, nobody reads its CAN traffic. A technician plugs in a tester and asks
+      it questions in a language called UDS — the same one behind every garage scan tool. Ask for a value by its
+      identifier. Ask which fault codes are stored. Clear them. Change a setting, if you can prove you are allowed
+      to. It is a protocol with a lock on it, and the lock is the interesting part to test, because it is the part
+      that stops a field engineer from quietly doubling a charge current.</span
+    >
+    <span class="ru"
+      >Когда пакет приезжает по гарантии, никто не читает его CAN-трафик. Техник подключает сканер и задаёт вопросы
+      на языке UDS — том самом, что стоит за любым автосервисным прибором. Запросить значение по идентификатору.
+      Узнать, какие коды неисправностей сохранены. Стереть их. Изменить настройку — если докажешь, что тебе можно.
+      Это протокол с замком, и замок тут самое интересное для тестирования, потому что именно он не даёт выездному
+      инженеру тихо удвоить ток заряда.</span
+    >
+  </p>
+  <p>
+    <span class="en"
+      >This is a live server, not a recording: the same request handling as <code>src/battery_lab/uds.py</code>,
+      written again in the browser and checked against what the Python answered, byte for byte. The clock runs
+      forward as you click, which matters — a session goes stale after
+      <span id="diag-s3"></span> seconds of silence and locks itself again.</span
+    >
+    <span class="ru"
+      >Это живой сервер, а не запись: та же обработка запросов, что в <code>src/battery_lab/uds.py</code>, написанная
+      заново в браузере и сверенная с ответами Python байт за байтом. Часы идут вперёд с каждым нажатием, и это
+      важно — сессия устаревает после <span id="diag-s3-ru"></span> секунд тишины и запирается снова.</span
+    >
+  </p>
+
+  <div class="diagbar">
+    <div class="diagstate" id="diag-state"></div>
+    <div class="diagclock" id="diag-clock"></div>
+    <button class="btn" type="button" id="diag-wait"></button>
+    <button class="btn" type="button" id="diag-reset"></button>
+  </div>
+
+  <div class="diaggrid">
+    <div class="asks" id="diag-asks"></div>
+    <div class="talk">
+      <div class="log" id="diag-log"></div>
+    </div>
+  </div>
+
+  <h3><span class="en">What a fault code is, and what clearing one does not do</span><span class="ru">Что такое код неисправности и чего не делает его стирание</span></h3>
+  <p>
+    <span class="en"
+      >Every hard fault the BMS latches stores a code. Press the fault buttons above and read the codes back. Then
+      clear them: the codes whose fault has gone stay cleared, and the codes whose fault is still present come
+      straight back on the next read. That is not a bug in the clearing — it is the reason clearing codes is a
+      diagnostic step and not a repair, and it is a test in <code>tests/test_uds.py</code>.</span
+    >
+    <span class="ru"
+      >Каждая жёсткая авария, которую фиксирует BMS, сохраняет код. Нажмите кнопки аварий выше и прочитайте коды.
+      Потом стерите их: коды, чья авария ушла, останутся стёртыми, а коды, чья авария ещё есть, вернутся при
+      следующем чтении. Это не баг стирания — это причина, по которой стирание кодов есть диагностический шаг, а не
+      ремонт, и это тест в <code>tests/test_uds.py</code>.</span
+    >
+  </p>
+  <div class="dtctable" id="diag-dtc"></div>
+
+  <h3><span class="en">A long answer does not fit in eight bytes</span><span class="ru">Длинный ответ не влезает в восемь байт</span></h3>
+  <p>
+    <span class="en"
+      >A serial number is twelve characters, and a CAN frame carries eight bytes. So UDS rides on top of a transport
+      called ISO-TP, which cuts a long payload into a first frame that announces the length and consecutive frames
+      numbered 1, 2, 3 … up to 15 and round again. The receiver sends a flow control frame to say how fast it can
+      take them. Get the numbering wrong and you reassemble a plausible, wrong answer — so the suite checks that an
+      out-of-order segment is refused rather than stitched.</span
+    >
+    <span class="ru"
+      >Серийный номер — двенадцать символов, а кадр CAN несёт восемь байт. Поэтому UDS едет поверх транспорта ISO-TP,
+      который режет длинную посылку на первый кадр, объявляющий длину, и последовательные кадры с номерами 1, 2,
+      3 … до 15 и снова по кругу. Получатель отправляет кадр управления потоком, сообщая, с какой скоростью он
+      может принимать. Ошибись в нумерации — и соберёшь правдоподобный неверный ответ, поэтому набор проверяет, что
+      кадр не по порядку отвергается, а не склеивается.</span
+    >
+  </p>
+  <div class="isotp" id="diag-isotp"></div>
+</section>

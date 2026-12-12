@@ -1,0 +1,62 @@
+<section class="view" id="view-wire">
+  <h2><span class="en">Eight bytes, and where everything sits in them</span><span class="ru">Восемь байт и что где в них лежит</span></h2>
+  <p class="lead">
+    <span class="en"
+      >A CAN frame carries eight bytes. Everything a BMS has to say is packed into them: a current limit is not a
+      number, it is sixteen bits at a particular place, times a scale, plus an offset, read either from the little
+      end or from the big end. Every project in this corner of the industry gets that wrong at least once — a scale
+      forgotten, a signed value read as unsigned, two bytes assembled the wrong way round — and the symptom is a
+      charger that pushes 6,553 amps or none at all.</span
+    >
+    <span class="ru"
+      >Кадр CAN несёт восемь байт. Всё, что BMS должна сказать, упаковано в них: лимит тока — не число, а шестнадцать
+      бит в определённом месте, умноженные на масштаб, плюс смещение, читаемые либо с младшего конца, либо со
+      старшего. Каждый проект в этой отрасли хоть раз делает здесь ошибку — забытый масштаб, знаковое значение,
+      прочитанное как беззнаковое, два байта, собранные не в том порядке, — и симптом либо 6 553 ампера, либо
+      ничего.</span
+    >
+  </p>
+  <p>
+    <span class="en"
+      >Pick a message and a signal, type a value, and watch which bits of which bytes it lands in. The layout comes
+      from the same table the code encodes with, and the bytes are laid out by the JavaScript twin — which the test
+      suite checks against both the Python and <code>cantools</code> reading the real
+      <code>dbc/battery.dbc</code>.</span
+    >
+    <span class="ru"
+      >Выберите сообщение и сигнал, введите значение и смотрите, в какие биты каких байт оно попадёт. Раскладка взята
+      из той же таблицы, которой кодирует код, а байты раскладывает JavaScript-двойник — тот, которого набор тестов
+      сверяет и с Python, и с <code>cantools</code>, читающим настоящий <code>dbc/battery.dbc</code>.</span
+    >
+  </p>
+
+  <div class="picker" id="wire-picker" role="group" aria-label="Messages"></div>
+  <div class="msghead" id="wire-head"></div>
+
+  <div class="wiregrid">
+    <div class="signals" id="wire-signals"></div>
+    <div class="bits">
+      <div class="bitmap" id="wire-bits"></div>
+      <div class="hexrow" id="wire-hex"></div>
+      <div class="decoded" id="wire-decoded"></div>
+    </div>
+  </div>
+
+  <h3><span class="en">The sawtooth</span><span class="ru">Пила</span></h3>
+  <p>
+    <span class="en"
+      >Two bit orders live in this bus. Intel, or little endian, counts up from the start bit through the byte and on
+      into the next one. Motorola, or big endian, starts at the most significant bit and counts downwards, wrapping
+      to the top of the next byte — the sawtooth that makes everyone reach for a diagram.
+      <code>BMS_Alarms</code> and <code>CONSUMER_Status</code> are Motorola on purpose, because a bus with only one
+      byte order in it teaches nothing.</span
+    >
+    <span class="ru"
+      >В этой шине живут два порядка бит. Intel, или little endian, считает вверх от стартового бита через байт и
+      дальше в следующий. Motorola, или big endian, начинает со старшего бита и считает вниз, переходя на верх
+      следующего байта — та самая «пила», из-за которой все лезут за схемой. <code>BMS_Alarms</code> и
+      <code>CONSUMER_Status</code> сделаны в Motorola нарочно: шина с одним порядком байт ничему не учит.</span
+    >
+  </p>
+  <div class="sawtooth" id="wire-saw"></div>
+</section>

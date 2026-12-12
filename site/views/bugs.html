@@ -1,0 +1,33 @@
+<section class="view" id="view-bugs">
+  <h2><span class="en">Bug hunt</span><span class="ru">Охота на баги</span></h2>
+  <p class="lead">
+    <span class="en"
+      >A suite that passes tells you the code does what the code does. The only way to find out whether it would
+      notice a mistake is to make one. Each card below is one small change to the source — the kind of mistake a
+      person actually makes on a Thursday afternoon — and after each change the whole suite ran again. A bug counts
+      as caught only if at least one test failed.</span
+    >
+    <span class="ru"
+      >Набор, который проходит, говорит лишь, что код делает то, что делает. Единственный способ выяснить, заметит
+      ли он ошибку, — ошибку сделать. Каждая карточка ниже — одна маленькая правка исходника, ровно такая, какую
+      человек и допускает в четверг под вечер, и после каждой правки весь набор прогонялся заново. Баг считается
+      пойманным, только если упал хотя бы один тест.</span
+    >
+  </p>
+  <p class="note">
+    <span class="en"
+      >Four of these were caught only after a test was written for them. The first run of this script left the
+      latch and the published charge voltage uncovered: four bugs went through a suite of ninety-odd tests without a
+      single failure, and <code>tests/test_latch.py</code> exists because of it.</span
+    >
+    <span class="ru"
+      >Четыре из них стали ловиться только после того, как под них написали тест. Первый прогон этого скрипта
+      оставил без покрытия фиксацию аварии и опубликованное напряжение заряда: четыре бага прошли сквозь набор из
+      девяноста с лишним тестов, не уронив ни одного, — из-за этого и появился
+      <code>tests/test_latch.py</code>.</span
+    >
+  </p>
+  <div class="tiles" id="bugs-tiles"></div>
+  <div class="picker" id="bugs-areas"></div>
+  <div class="hunt" id="bugs-list"></div>
+</section>

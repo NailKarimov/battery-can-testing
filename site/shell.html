@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A battery that says no</title>
+    <meta
+      name="description"
+      content="A lithium battery pack, its BMS and the charger on the other end of a CAN bus, with the tests that measure what happens when one of them stops listening: the law in one picture, nine runs, the frame bit by bit, the bus faults, a workshop tester and the planted bugs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    />
+    <!-- include: css/site.css -->
+  </head>
+  <body>
+    <div class="wrap top">
+      <div>
+        <h1><span class="en">A battery that says no</span><span class="ru">Батарея, которая говорит «нет»</span></h1>
+        <div class="sub">
+          <span class="en">A BMS publishes two numbers on a wire. Everything here is about who obeys them</span>
+          <span class="ru">BMS публикует два числа в шину. Всё здесь — о том, кто им подчиняется</span>
+        </div>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+
+    <div class="tabsbar">
+      <nav class="wrap tabs" aria-label="Views">
+        <a href="#tour" data-view="tour"><span class="n">1</span><span class="en">In two minutes</span><span class="ru">За две минуты</span></a>
+        <a href="#runs" data-view="runs"><span class="n">2</span><span class="en">Nine runs</span><span class="ru">Девять прогонов</span></a>
+        <a href="#wire" data-view="wire"><span class="n">3</span><span class="en">Eight bytes</span><span class="ru">Восемь байт</span></a>
+        <a href="#bus" data-view="bus"><span class="n">4</span><span class="en">When the bus fails</span><span class="ru">Когда шина отказывает</span></a>
+        <a href="#diag" data-view="diag"><span class="n">5</span><span class="en">Workshop tester</span><span class="ru">Сканер в сервисе</span></a>
+        <a href="#tests" data-view="tests"><span class="n">6</span><span class="en">Last test run</span><span class="ru">Последний прогон</span></a>
+        <a href="#bugs" data-view="bugs"><span class="n">7</span><span class="en">Bug hunt</span><span class="ru">Охота на баги</span></a>
+      </nav>
+    </div>
+
+    <main class="wrap">
+      <!-- include: views/tour.html -->
+      <!-- include: views/runs.html -->
+      <!-- include: views/wire.html -->
+      <!-- include: views/bus.html -->
+      <!-- include: views/diag.html -->
+      <!-- include: views/tests.html -->
+      <!-- include: views/bugs.html -->
+    </main>
+
+    <footer class="wrap">
+      <p class="small muted">
+        <span class="en"
+          >Built from the project itself: the limits come from the source, the runs from playing the real scenarios
+          through the real BMS, the tests from the last run and the bugs from the mutation check. The sliders re-decide
+          the limits in a second implementation in JavaScript, which is held to what Python decided, number for
+          number.</span
+        ><span class="ru"
+          >Собрано из самого проекта: пределы — из исходников, прогоны — из настоящего прогона сценариев через настоящую
+          BMS, тесты — из последнего прогона, баги — из мутационной проверки. Ползунки пересчитывают лимиты второй
+          реализацией на JavaScript, которую сверяют с решениями Python число за числом.</span
+        >
+        <a href="https://github.com/NailKarimov/battery-can-testing">github.com/NailKarimov/battery-can-testing</a>
+      </p>
+    </footer>
+
+    <!-- include: data/spec.js -->
+    <!-- include: data/runs.js -->
+    <!-- include: data/tests.js -->
+    <!-- include: data/mutants.js -->
+    <!-- include: data/diag.js -->
+    <!-- include: data/ru.js -->
+    <!-- include: js/twin.js -->
+    <!-- include: js/core.js -->
+    <!-- include: js/chart.js -->
+    <!-- include: js/tour.js -->
+    <!-- include: js/runs.js -->
+    <!-- include: js/wire.js -->
+    <!-- include: js/bus.js -->
+    <!-- include: js/diag.js -->
+    <!-- include: js/tests.js -->
+    <!-- include: js/bugs.js -->
+    <script>
+      (function () {
+        var App = window.App;
+        var VIEWS = ['tour', 'runs', 'wire', 'bus', 'diag', 'tests', 'bugs'];
+        var current = null;
+
+        function show(name) {
+          if (VIEWS.indexOf(name) < 0) name = 'tour';
+          if (current === name) return;
+          if (current && App.views[current] && App.views[current].hide) App.views[current].hide();
+          VIEWS.forEach(function (view) {
+            var node = document.getElementById('view-' + view);
+            if (node) node.classList.toggle('on', view === name);
+            var tab = document.querySelector('.tabs a[data-view="' + view + '"]');
+            if (tab) tab.setAttribute('aria-current', view === name ? 'page' : 'false');
+          });
+          current = name;
+          if (App.views[name] && App.views[name].show) App.views[name].show();
+        }
+
+        App.setLang(App.initialLang(), true);
+        VIEWS.forEach(function (view) {
+          if (App.views[view] && App.views[view].init) App.views[view].init();
+        });
+        App.setLang(App.lang);
+        document.getElementById('lang-en').addEventListener('click', function () {
+          App.setLang('en');
+        });
+        document.getElementById('lang-ru').addEventListener('click', function () {
+          App.setLang('ru');
+        });
+        window.addEventListener('hashchange', function () {
+          show((location.hash || '#tour').slice(1));
+        });
+        show((location.hash || '#tour').slice(1));
+      })();
+    </script>
+  </body>
+</html>

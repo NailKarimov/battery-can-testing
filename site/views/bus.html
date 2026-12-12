@@ -1,0 +1,94 @@
+<section class="view" id="view-bus">
+  <h2><span class="en">When the bus fails</span><span class="ru">Когда шина отказывает</span></h2>
+  <p class="lead">
+    <span class="en"
+      >A wire between two boxes in a vehicle is not a promise. A connector works loose, a terminating resistor is
+      missing, an inverter next to the cable radiates, someone unplugs the wrong thing with the pack live. The
+      question a test suite has to answer is not whether the software is correct when the frames arrive — it is what
+      the two ends do when they stop.</span
+    >
+    <span class="ru"
+      >Провод между двумя коробками в машине — не обещание. Разъём разболтался, терминатора нет, инвертор рядом с
+      кабелем фонит, кто-то выдернул не то под напряжением. Вопрос, на который должен отвечать набор тестов, — не
+      «правилен ли софт, когда кадры приходят», а «что делают оба конца, когда кадры кончились».</span
+    >
+  </p>
+
+  <h3><span class="en">The same silence, two chargers</span><span class="ru">Одно молчание, две зарядки</span></h3>
+  <p>
+    <span class="en"
+      >In both runs below, the bus goes quiet from the 90th second to the 240th — two and a half minutes in which the
+      BMS is still deciding, still publishing, and nothing is getting through. The pack is at 93 %, so the limit it
+      is publishing into the silence is small and falling. The only difference between the two runs is one rule
+      inside the charger.</span
+    >
+    <span class="ru"
+      >В обоих прогонах ниже шина молчит с 90-й по 240-ю секунду — две с половиной минуты, в которые BMS по-прежнему
+      решает, по-прежнему публикует, а до другого конца не доходит ничего. Пакет на 93 %, поэтому лимит, который она
+      публикует в молчание, маленький и убывающий. Единственная разница между прогонами — одно правило внутри
+      зарядки.</span
+    >
+  </p>
+  <div class="compare" id="bus-compare"></div>
+
+  <h3><span class="en">The rule that makes the difference</span><span class="ru">Правило, которое всё решает</span></h3>
+  <div class="rules" id="bus-rules"></div>
+
+  <h3><span class="en">One frame in seven, lost</span><span class="ru">Каждый седьмой кадр потерян</span></h3>
+  <p>
+    <span class="en"
+      >A bus that loses frames at random is the more common fault, and the more insidious: every limit eventually
+      gets through, so nothing looks broken. What it costs is time — the charger acts on a limit that is older than
+      it should be — and time at the wrong moment is amp-seconds.</span
+    >
+    <span class="ru"
+      >Шина, случайно теряющая кадры, — авария более частая и более коварная: каждый лимит в конце концов доходит,
+      поэтому ничего не выглядит сломанным. Платить приходится временем — зарядка действует по лимиту старше, чем
+      следовало бы, — а время в неподходящий момент и есть ампер-секунды.</span
+    >
+  </p>
+  <div class="legend" id="bus-legend"></div>
+  <div class="chartbox" id="bus-lossy"></div>
+  <div class="tiles" id="bus-lossytotals"></div>
+
+  <h3><span class="en">The error counter, and bus-off</span><span class="ru">Счётчик ошибок и bus-off</span></h3>
+  <p>
+    <span class="en"
+      >CAN controllers count their own failures. Every transmission that fails adds eight to the transmit error
+      counter; every one that succeeds takes one off. At 96 the controller raises an error warning. At 256 it stops
+      talking altogether — bus-off — because a node that cannot transmit cleanly is a node that is jamming the bus
+      for everyone else. Press the buttons and watch it happen; the thresholds are the ones in the standard and in
+      this project's source.</span
+    >
+    <span class="ru"
+      >Контроллеры CAN считают собственные отказы. Каждая неудачная передача добавляет восемь к счётчику ошибок
+      передачи, каждая удачная снимает один. На 96 контроллер поднимает предупреждение. На 256 он замолкает совсем —
+      bus-off, — потому что узел, который не может передавать чисто, мешает всей шине. Нажимайте кнопки и смотрите;
+      пороги — те же, что в стандарте и в исходниках проекта.</span
+    >
+  </p>
+  <div class="counter">
+    <div class="countergauge" id="bus-gauge"></div>
+    <div class="counterbuttons">
+      <button class="btn" type="button" id="bus-fail"></button>
+      <button class="btn" type="button" id="bus-ok"></button>
+      <button class="btn" type="button" id="bus-reset"></button>
+    </div>
+    <div class="counterout" id="bus-counterout"></div>
+  </div>
+
+  <h3><span class="en">Who gets the wire first</span><span class="ru">Кто получает шину первым</span></h3>
+  <p>
+    <span class="en"
+      >Two nodes that start transmitting at the same instant do not collide: the lower identifier wins, bit by bit,
+      and the other backs off and waits. It is the one piece of CAN that is pure arithmetic, and it means the
+      identifiers in a DBC file are a priority list whether or not anyone meant them to be.</span
+    >
+    <span class="ru"
+      >Два узла, начавшие передачу в один миг, не сталкиваются: побеждает меньший идентификатор, бит за битом, а
+      второй отступает и ждёт. Это единственная часть CAN, которая — чистая арифметика, и она означает, что
+      идентификаторы в DBC-файле образуют список приоритетов, хотел этого автор или нет.</span
+    >
+  </p>
+  <div class="arbitration" id="bus-arb"></div>
+</section>

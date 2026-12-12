@@ -1,0 +1,38 @@
+<section class="view" id="view-runs">
+  <h2><span class="en">Nine runs, played for real</span><span class="ru">Девять прогонов, сыгранных по-настоящему</span></h2>
+  <p class="lead">
+    <span class="en"
+      >Each of these is a whole thing that happens to a battery: a top-up, a frozen morning, a hot afternoon, a bus
+      that drops frames, a charger that does not listen. Nothing here is a screenshot. Every point was produced by
+      stepping the model, the BMS and the charger together, fifty times a second, and the same runs are what the test
+      suite measures.</span
+    >
+    <span class="ru"
+      >Каждый из них — целое событие в жизни батареи: дозарядка, морозное утро, жаркий день, шина, теряющая кадры,
+      зарядка, которая не слушает. Здесь нет скриншотов. Каждая точка получена шагом модели, BMS и зарядки вместе,
+      пятьдесят раз в секунду, и те же прогоны измеряет набор тестов.</span
+    >
+  </p>
+
+  <div class="picker" id="runs-picker" role="group" aria-label="Runs"></div>
+  <p class="tells" id="runs-tells"></p>
+
+  <div class="legend" id="runs-legend"></div>
+  <div class="chartbox" id="runs-chart"></div>
+
+  <h3><span class="en">What this run cost</span><span class="ru">Во что обошёлся прогон</span></h3>
+  <div class="tiles" id="runs-totals"></div>
+
+  <h3><span class="en">Every time the answer changed</span><span class="ru">Каждый раз, когда ответ менялся</span></h3>
+  <p class="small muted">
+    <span class="en"
+      >The BMS publishes a reason with its limits. This is that reason, every time it changed, with the limit in force
+      and whether the contactor was closed.</span
+    >
+    <span class="ru"
+      >BMS публикует причину вместе с лимитами. Вот эта причина — каждый раз, когда она менялась, с действующим
+      лимитом и состоянием контактора.</span
+    >
+  </p>
+  <div class="moments" id="runs-moments"></div>
+</section>
