@@ -154,6 +154,22 @@ properties are about values and not about speed. The script's exit code already 
 control as a failure; what was missing was a reason to read it, which is why the control line is
 now printed first and recorded in `evidence/mutants.json`.
 
+### The property test that passed 400 times and then did not
+
+The first CI run on a real machine failed one property test — not on a counterexample, but on a
+Hypothesis health check: `test_a_cell_at_or_past_the_full_line_is_never_offered_charge` generated
+eight usable readings and threw away fifty. It had been written with `assume(cell_max_v >=
+cell_full_v)` over a strategy that puts a cell anywhere between 1.5 V and 4.5 V, so three readings
+in four were discarded, and whether the run tripped the check depended on the order the examples
+came in.
+
+Hypothesis was right, and the fix was not to suppress the check: a run that spends most of its
+examples on inputs it then discards is both slow and thin. Both filtering properties now build the
+condition into the strategy — a full cell, or one of the five hard faults injected into an
+otherwise ordinary reading — so every example exercises the rule it is about. The same applies to
+the readings' age: generating four stale readings in five proves the stale-sensor fault over and
+over while the live paths of the law go unvisited.
+
 ## 4. Deviations from the plan
 
 - **CAN FD is not tested**, as section 3 of the plan says. It would change the frame size and nothing in the law.

@@ -8,8 +8,10 @@ a tester on a workshop floor sends worse than this.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
-from hypothesis import assume, given, settings
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from battery_lab import uds
@@ -46,11 +48,28 @@ def test_a_published_limit_is_never_outside_what_the_pack_is_rated_for(reading: 
     assert 0.0 <= limits.discharge_current_a <= S.max_discharge_a
 
 
-@given(reading=readings)
+# Generated rather than filtered. `assume(cell_max_v >= cell_full_v)` throws away three readings
+# in four, and Hypothesis is right to call that out: a run that spends most of its examples on
+# inputs it then discards is both slow and thin. Building the full cell into the strategy means
+# every example exercises the rule.
+full_readings = st.builds(
+    Reading,
+    clock=st.floats(0, 10_000),
+    pack_v=st.floats(50, 60),
+    current_a=st.floats(-400, 400),
+    cell_max_v=st.floats(S.cell_full_v, 4.5),
+    cell_min_v=st.floats(1.5, 4.5),
+    max_temp_c=st.floats(-40, 90),
+    min_temp_c=st.floats(-40, 90),
+    soc=st.floats(0, 1),
+    age_s=st.one_of(st.floats(0, 0.5), st.floats(0, 60)),
+)
+
+
+@given(reading=full_readings)
 @settings(max_examples=400)
 def test_a_cell_at_or_past_the_full_line_is_never_offered_charge(reading: Reading) -> None:
     """There is no reading, however strange the rest of it, that charges a cell which is already full."""
-    assume(reading.cell_max_v >= S.cell_full_v)
     assert Bms().decide(reading).charge_current_a == 0.0
 
 
@@ -75,20 +94,29 @@ def test_a_pack_below_freezing_is_never_offered_charge(reading: Reading) -> None
     assert Bms().decide(reading).charge_current_a == 0.0
 
 
-@given(reading=readings)
+@given(
+    reading=readings,
+    fault=st.sampled_from(["cell high", "cell low", "too hot", "over current", "stale"]),
+    amount=st.floats(0.001, 20),
+)
 @settings(max_examples=400)
-def test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits(reading: Reading) -> None:
-    """If anything is outside the hard window, nothing is offered in either direction."""
-    broken = (
-        reading.cell_max_v >= S.cell_max_v
-        or reading.cell_min_v <= S.cell_min_v
-        or reading.max_temp_c >= S.temp_max_c
-        or abs(reading.current_a) >= S.over_current_a
-        or reading.age_s > S.stale_after_s
-    )
-    assume(broken)
+def test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits(
+    reading: Reading, fault: str, amount: float
+) -> None:
+    """Whichever of the five hard faults is injected into a reading, nothing is offered either way.
+
+    The fault is put into the reading rather than waited for: filtering generated readings down to
+    the broken ones would spend most of the run proving the same fault over and over.
+    """
+    broken = {
+        "cell high": {"cell_max_v": S.cell_max_v + amount},
+        "cell low": {"cell_min_v": S.cell_min_v - amount},
+        "too hot": {"max_temp_c": S.temp_max_c + amount},
+        "over current": {"current_a": (S.over_current_a + amount) * (1 if amount > 10 else -1)},
+        "stale": {"age_s": S.stale_after_s + amount},
+    }[fault]
     bms = Bms()
-    limits = bms.decide(reading)
+    limits = bms.decide(replace(reading, **broken))
     assert not bms.contactor_closed
     assert limits.charge_current_a == 0.0
     assert limits.discharge_current_a == 0.0
