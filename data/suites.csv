@@ -1,68 +1,115 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[quiet-bus]","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"When the BMS stops being heard, the only safe reading of the bus is a limit of zero.","4344","test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out","over the virtual link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Over a kernel vcan interface, the frames are real and the result is unchanged.","2627","test_a_real_socketcan_interface_carries_the_same_charge","over the memory link","2026-12-16","passed","2026-12-16","","test_links","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","15921","test_a_whole_run_stays_inside_its_budget[cold-morning]","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Alarms]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Four seconds of calm, one bad reading, four seconds of calm is not nine seconds of calm.
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[top-up]","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"A discharging consumer is held by the discharge limit, and the charge limit does not apply.","0","test_an_inverter_drawing_from_the_pack_obeys_the_other_limit","over the memory link","2026-12-17","passed","2026-12-17","","test_obedience","",""
+"A fault clears only once the cell has come back down, not merely below the hard ceiling.
 
-    The gap this closes: a recovery timer that is never reset lets a pack accumulate credit for
-    calm it had before the last fault, and closes the contactor after two bursts of calm that were
-    each too short on their own.
-    ","1","test_the_quiet_period_starts_again_every_time_the_trouble_comes_back","over the memory link","2026-12-16","passed","2026-12-16","","test_latch","",""
-"A full pack may still be emptied: full is a reason to stop charging, not to stop working.","0","test_a_cell_at_the_full_line_ends_the_charge_but_not_the_discharge","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Both directions are ramped, but the direction that protects cells is the quicker one.","0","test_a_charger_comes_down_faster_than_it_goes_up","tests","2026-12-16","skipped","2026-12-16","","test_obedience","",""
-"A cell over its ceiling is a stored code with a status byte, readable by mask.","0","test_a_fault_in_the_pack_becomes_a_fault_code","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"Whatever it wants, the current it draws settles at the limit it last heard.","0","test_a_charger_never_asks_for_more_than_it_was_allowed","over the memory link","2026-12-16","passed","2026-12-16","","test_obedience","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Soc]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Measurements]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","104","test_the_two_agree_on_values_nobody_would_think_to_try[CONSUMER_Status]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Cold is an absolute rule, not a derating: below zero the answer is zero.","0","test_a_pack_below_freezing_is_never_offered_charge","tests","2026-12-16","skipped","2026-12-16","","test_robustness","",""
-"Whatever the sensors say, the two limits are between zero and the pack's rating.","334","test_a_published_limit_is_never_outside_what_the_pack_is_rated_for","over the memory link","2026-12-16","passed","2026-12-16","","test_robustness","",""
-"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-5.0]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Both directions are ramped, but the direction that protects cells is the quicker one.","0","test_a_charger_comes_down_faster_than_it_goes_up","over the memory link","2026-12-16","passed","2026-12-16","","test_obedience","",""
-"A fault-code response longer than seven bytes travels as a first frame and consecutive ones.","0","test_a_long_message_is_cut_up_and_put_back_together","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[sensors that have gone quiet-values4]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Each of the seven views opens by its own address, draws a heading and runs without a script error.","466","test_every_view_opens_without_a_script_error[diag]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Seven bytes where eight are expected is an error, not six good signals and a shrug.","0","test_a_frame_of_the_wrong_length_is_refused_rather_than_guessed_at","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.","13408","test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many","over the virtual link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Seven bytes or fewer need no segmentation, and the length lives in the first nibble.","0","test_a_short_message_crosses_the_bus_in_one_frame","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"The ceiling is the lower of the two: a 100 A charger cannot use a 150 A allowance.","0","test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s","tests","2026-12-16","skipped","2026-12-16","","test_obedience","",""
-"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[""\x01-19]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"A reading older than half a second is not a reading, and the BMS stops rather than hopes.","0","test_a_quiet_sensor_is_not_a_safe_sensor","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"The measurements frame carries the pack's real voltage and current, not a rounded guess.","52","test_every_frame_the_bms_sends_decodes_to_what_the_pack_was_doing","over the vcan link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.475-0.5]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"The charger written without a timeout keeps the last limit for ever, and this is how it shows.","0","test_the_careless_charger_does_exactly_the_wrong_thing","tests","2026-12-16","skipped","2026-12-16","","test_obedience","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","1","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Soc]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell over its ceiling-values0]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"The ceiling is the lower of the two: a 100 A charger cannot use a 150 A allowance.","0","test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s","over the memory link","2026-12-16","passed","2026-12-16","","test_obedience","",""
-"There is no reading, however strange the rest of it, that charges a cell which is already full.","0","test_a_cell_at_or_past_the_full_line_is_never_offered_charge","tests","2026-12-16","skipped","2026-12-16","","test_robustness","",""
-"Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.","10940","test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many","over the memory link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[258-the fullest cell in millivolts]","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
+    The gap this closes: a cell at 3.600 V is under the 3.650 V that opened the contactor, so a
+    naive recovery check reads it as ""the trouble is over"" and closes back onto a charger that has
+    not changed its mind. The cell is still 50 mV above the line where charging stops.
+    ","2","test_a_cell_above_the_recovery_line_keeps_the_contactor_open","over the memory link","2026-12-17","passed","2026-12-17","","test_latch","",""
+"The ceiling is the lower of the two: a 100 A charger cannot use a 150 A allowance.","1","test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s","over the memory link","2026-12-17","passed","2026-12-17","","test_obedience","",""
+"A charge limit of zero is the most important number on the bus, and it means zero.","0","test_zero_means_stop_and_not_unlimited","tests","2026-12-17","skipped","2026-12-17","","test_obedience","",""
+"Clearing codes is a diagnostic step, not a repair, and the server must not pretend otherwise.","0","test_clearing_a_code_whose_fault_is_still_there_brings_it_straight_back","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"With every cell well inside its limits, the BMS asks for no reduction at all.","0","test_a_pack_in_the_middle_of_its_window_is_offered_everything","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"There is no reading, however strange the rest of it, that charges a cell which is already full.","226","test_a_cell_at_or_past_the_full_line_is_never_offered_charge","over the memory link","2026-12-17","passed","2026-12-17","","test_robustness","",""
+"Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.","10698","test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many","over the virtual link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"The other half of the same rule: a lockout is for repeated trouble, not for a bad week.","1","test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven","over the memory link","2026-12-17","passed","2026-12-17","","test_latch","",""
+"Between the derate temperature and the maximum, both limits fall off in proportion.","0","test_a_warm_pack_is_derated_rather_than_stopped","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"The limit reaches zero a hundred millivolts before the voltage that opens the contactor.","1","test_the_full_voltage_sits_below_the_ceiling_on_purpose","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[259-the warmest cell]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Each message on the bus fills its own bytes, and no bit belongs to two signals at once.","1560","test_every_message_lays_its_signals_out_without_overlapping","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"A discharge is a negative number in a signed signal, and comes back negative.","1","test_a_negative_current_survives_the_wire","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Soc]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","81","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Measurements]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-20.0]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Eight on the error counter per failed send, a warning at 96, and bus-off at 256.","0","test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus","over the vcan link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Seven bytes or fewer need no segmentation, and the length lives in the first nibble.","0","test_a_short_message_crosses_the_bus_in_one_frame","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Motorola and Intel put the same number in different places, which is the whole hazard.","0","test_a_signal_written_the_other_way_round_lands_in_different_bytes","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Replayed over python-can's own bus, the same charge produces the same numbers.","0","test_the_memory_link_and_python_can_agree_decision_for_decision","tests","2026-12-17","skipped","2026-12-17","","test_links","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.475-0.5]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Measurements]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"A missing frame in the middle must not be stitched over: the message is broken, and says so.","1","test_a_consecutive_frame_out_of_order_is_an_error_and_not_a_guess","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"A limit of 900 A cannot fit, and must not come back as a small negative number.","0","test_a_value_too_big_for_its_signal_is_clipped_not_wrapped","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Coming back below the ceiling is not enough: the cell has to settle and stay settled.","1","test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Three wrong keys and the server stops answering the question for a while.","0","test_the_wrong_key_is_refused_and_counted","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"There is no reading, however strange the rest of it, that charges a cell which is already full.","0","test_a_cell_at_or_past_the_full_line_is_never_offered_charge","tests","2026-12-17","skipped","2026-12-17","","test_robustness","",""
+"The default session is where a tester arrives, and reading data works there.","0","test_a_server_answers_the_default_session_without_being_asked_twice","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"After the trust window, silence is a limit of nothing — not the last number that was liked.","0","test_a_limit_that_has_not_been_heard_lately_means_zero","tests","2026-12-17","skipped","2026-12-17","","test_obedience","",""
+"Whatever the sensors say, the two limits are between zero and the pack's rating.","255","test_a_published_limit_is_never_outside_what_the_pack_is_rated_for","over the memory link","2026-12-17","passed","2026-12-17","","test_robustness","",""
+"Replayed over python-can's own bus, the same charge produces the same numbers.","1943","test_the_memory_link_and_python_can_agree_decision_for_decision","over the memory link","2026-12-17","passed","2026-12-17","","test_links","",""
+"The presets are the interesting corners of the window, and each shows the limits the BMS would publish.","627","test_each_preset_of_the_law_picture_publishes_what_the_law_says[frozen-0.0-150.0-True]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[512-the charge current cap]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-5.0]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.","11431","test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many","over the vcan link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"With every cell well inside its limits, the BMS asks for no reduction at all.","0","test_a_pack_in_the_middle_of_its_window_is_offered_everything","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
 "Trips are forgiven only after the pack has been healthy for a while, not immediately.
 
     The gap this closes (finding BC-1 again, from the other side): if one healthy reading forgives
     a trip, the trip count never reaches three and the lockout is unreachable — which is exactly the
     behaviour that measured 93 contactor operations before the lockout existed.
-    ","0","test_three_trips_in_quick_succession_reach_the_lockout","tests","2026-12-16","skipped","2026-12-16","","test_latch","",""
-"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","1","test_a_cold_pack_is_not_charged_at_all[-5.0]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","7965","test_a_whole_run_stays_inside_its_budget[imbalanced]","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"Recovery is automatic after the quiet period, and the error counter starts again from zero.","0","test_a_node_that_went_bus_off_comes_back_by_itself","over the virtual link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"A workshop value is refused from the default session, refused while locked, and accepted after the key.","1344","test_writing_needs_the_session_and_then_the_key","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"There is no reading, however strange the rest of it, that charges a cell which is already full.","279","test_a_cell_at_or_past_the_full_line_is_never_offered_charge","over the memory link","2026-12-16","passed","2026-12-16","","test_robustness","",""
-"Each of the seven views opens by its own address, draws a heading and runs without a script error.","484","test_every_view_opens_without_a_script_error[bugs]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","7881","test_a_whole_run_stays_inside_its_budget[hot-afternoon]","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"Six seconds of silence and the tester is back in the default session, and locked out of writing.","1209","test_a_session_left_alone_locks_itself","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"With every cell well inside its limits, the BMS asks for no reduction at all.","0","test_a_pack_in_the_middle_of_its_window_is_offered_everything","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Two nodes that start at the same moment do not collide: the smaller identifier goes first.","1","test_the_lower_identifier_wins_the_bus","over the virtual link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[CONSUMER_Status]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"A charger that obeys nothing is stopped, and stopping it does not cost ninety operations.","0","test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"Each of the seven views opens by its own address, draws a heading and runs without a script error.","472","test_every_view_opens_without_a_script_error[bus]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Reading data needs no session and no key, which is why those identifiers are the readable ones.","760","test_the_tester_reads_the_pack_without_being_let_in","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4375-0.75]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[61840-the serial number]","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"A charge limit of zero is the most important number on the bus, and it means zero.","0","test_zero_means_stop_and_not_unlimited","tests","2026-12-16","skipped","2026-12-16","","test_obedience","",""
-"Lithium iron phosphate is not charged below zero, and the limit says zero until it is warm.","16112","test_a_pack_below_freezing_is_offered_nothing_until_it_thaws","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
+    ","4","test_three_trips_in_quick_succession_reach_the_lockout","over the memory link","2026-12-17","passed","2026-12-17","","test_latch","",""
+"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[\x19\x01\xff-18]","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[512-the charge current cap]","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"The default session is where a tester arrives, and reading data works there.","0","test_a_server_answers_the_default_session_without_being_asked_twice","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"On a healthy bus, the limit the BMS published is the limit the charger decoded.","1","test_a_frame_that_is_sent_is_a_frame_that_arrives","over the memory link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell over its ceiling-values0]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"What goes into python-can comes back out of python-can, byte for byte and identifier intact.","1","test_python_can_really_carries_the_bytes_we_think_it_does","over the memory link","2026-12-17","passed","2026-12-17","","test_links","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","1","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Limits]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Lithium iron phosphate is not charged below zero, and the limit says zero until it is warm.","0","test_a_pack_below_freezing_is_offered_nothing_until_it_thaws","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Alarms]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"A resting pack is offered the full rating in both directions and the contactor is closed.","458","test_the_law_picture_starts_with_the_pack_in_the_middle_of_its_window","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[1\x01-17]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[more current than it is rated for-values3]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[CONSUMER_Status]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a pack too hot-values2]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Eight per failed transmission, so the thirty-second failure is the one that stops the node talking.","1550","test_the_error_counter_reaches_bus_off_at_the_number_in_the_standard","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Recovery is automatic after the quiet period, and the error counter starts again from zero.","0","test_a_node_that_went_bus_off_comes_back_by_itself","over the vcan link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"A full pack may still be emptied: full is a reason to stop charging, not to stop working.","0","test_a_cell_at_the_full_line_ends_the_charge_but_not_the_discharge","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Over any sequence of limits, the current is under the one in force or still ramping down to it.
+
+    A power stage cannot step to zero: when a limit drops, the most that can be asked of the
+    charger is that it is already on its way down at its full rate. Everything it draws above the
+    new limit on the way is counted, in amp-seconds, by `test_promises.py`.
+    ","0","test_a_charger_never_draws_more_than_the_last_limit_it_heard","tests","2026-12-17","skipped","2026-12-17","","test_robustness","",""
+"The presets are the interesting corners of the window, and each shows the limits the BMS would publish.","645","test_each_preset_of_the_law_picture_publishes_what_the_law_says[sensors quiet-0.0-0.0-False]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"When the BMS stops being heard, the only safe reading of the bus is a limit of zero.","3062","test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out","over the memory link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"The charger written without a timeout keeps the last limit for ever, and this is how it shows.","0","test_the_careless_charger_does_exactly_the_wrong_thing","tests","2026-12-17","skipped","2026-12-17","","test_obedience","",""
+"Each of the seven views opens by its own address, draws a heading and runs without a script error.","460","test_every_view_opens_without_a_script_error[wire]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"A reading older than half a second is not a reading, and the BMS stops rather than hopes.","0","test_a_quiet_sensor_is_not_a_safe_sensor","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"The charger written without a timeout keeps the last limit for ever, and this is how it shows.","0","test_the_careless_charger_does_exactly_the_wrong_thing","over the memory link","2026-12-17","passed","2026-12-17","","test_obedience","",""
+"Each of the seven views opens by its own address, draws a heading and runs without a script error.","455","test_every_view_opens_without_a_script_error[diag]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"56.8 V in the charge voltage signal is 0x0238, low byte first, and it reads back as 56.8 V.","803","test_typing_a_value_into_a_signal_changes_the_bytes_on_the_wire","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4-1.0]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Two nodes that start at the same moment do not collide: the smaller identifier goes first.","0","test_the_lower_identifier_wins_the_bus","over the memory link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"The cell detail message sends kelvin, as plenty of real packs do; the offset undoes it.","0","test_a_temperature_in_kelvin_comes_back_in_degrees","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","1","test_each_hard_fault_opens_the_contactor_and_publishes_zero[sensors that have gone quiet-values4]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Each planted bug is a card with the line that changed and the tests that failed because of it.","634","test_the_bug_hunt_shows_every_planted_bug_and_its_catch","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"With the suppress bit set there is no response at all, which is not the same as no answer.","0","test_tester_present_can_be_told_not_to_answer","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Recovery is automatic after the quiet period, and the error counter starts again from zero.","0","test_a_node_that_went_bus_off_comes_back_by_itself","over the virtual link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[hot-afternoon]","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"Six seconds of silence and the tester is back in the default session, and locked out of writing.","1199","test_a_session_left_alone_locks_itself","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"A charge limit of zero is the most important number on the bus, and it means zero.","1","test_zero_means_stop_and_not_unlimited","over the memory link","2026-12-17","passed","2026-12-17","","test_obedience","",""
+"Lithium iron phosphate is not charged below zero, and the limit says zero until it is warm.","12905","test_a_pack_below_freezing_is_offered_nothing_until_it_thaws","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"Seven bytes or fewer need no segmentation, and the length lives in the first nibble.","0","test_a_short_message_crosses_the_bus_in_one_frame","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"In the hundred millivolts below the empty line, the discharge limit is zero and not negative.
+
+    This is a narrow window — 2.500 V to 2.600 V — and the only one in the whole law where an
+    unclamped calculation can produce a negative number. A negative limit on a CAN bus does not
+    mean ""stop"": it is a signed signal, so it means whatever the reader decides it means, and one
+    reader in the wild will take the absolute value.
+    ","0","test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.","8909","test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many","over the memory link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Coming back below the ceiling is not enough: the cell has to settle and stay settled.","0","test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Trips are forgiven only after the pack has been healthy for a while, not immediately.
+
+    The gap this closes (finding BC-1 again, from the other side): if one healthy reading forgives
+    a trip, the trip count never reaches three and the lockout is unreachable — which is exactly the
+    behaviour that measured 93 contactor operations before the lockout existed.
+    ","0","test_three_trips_in_quick_succession_reach_the_lockout","tests","2026-12-17","skipped","2026-12-17","","test_latch","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a pack too hot-values2]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Each of the seven views opens by its own address, draws a heading and runs without a script error.","463","test_every_view_opens_without_a_script_error[bus]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","1","test_every_message_is_laid_out_exactly_as_the_dbc_says[CONSUMER_Status]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Two nodes that start at the same moment do not collide: the smaller identifier goes first.","0","test_the_lower_identifier_wins_the_bus","over the vcan link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
 "The fourth number in the frame is a voltage, and a CV charger will sit on it all day.
 
     This is the number nobody tests, because nothing visibly breaks when it is wrong: the current
@@ -70,132 +117,25 @@
     changes is where a charger parks the pack between charges. Published as the hard ceiling times
     sixteen, a constant-voltage charger holds every cell 100 mV above the line this BMS calls full
     and leaves it there for the night.
-    ","0","test_the_published_charge_voltage_is_the_full_line_and_not_the_ceiling","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-0.1]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Seven bytes or fewer need no segmentation, and the length lives in the first nibble.","0","test_a_short_message_crosses_the_bus_in_one_frame","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Over a kernel vcan interface, the frames are real and the result is unchanged.","0","test_a_real_socketcan_interface_carries_the_same_charge","tests","2026-12-16","skipped","2026-12-16","","test_links","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","1","test_a_whole_run_stays_inside_its_budget[top-up]","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"A full pack may still be emptied: full is a reason to stop charging, not to stop working.","1","test_a_cell_at_the_full_line_ends_the_charge_but_not_the_discharge","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[259-the warmest cell]","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"A fault clears only once the cell has come back down, not merely below the hard ceiling.
-
-    The gap this closes: a cell at 3.600 V is under the 3.650 V that opened the contactor, so a
-    naive recovery check reads it as ""the trouble is over"" and closes back onto a charger that has
-    not changed its mind. The cell is still 50 mV above the line where charging stops.
-    ","2","test_a_cell_above_the_recovery_line_keeps_the_contactor_open","over the memory link","2026-12-16","passed","2026-12-16","","test_latch","",""
-"After the trust window, silence is a limit of nothing — not the last number that was liked.","0","test_a_limit_that_has_not_been_heard_lately_means_zero","tests","2026-12-16","skipped","2026-12-16","","test_obedience","",""
-"Recovery is automatic after the quiet period, and the error counter starts again from zero.","0","test_a_node_that_went_bus_off_comes_back_by_itself","over the vcan link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"A fault clears only once the cell has come back down, not merely below the hard ceiling.
-
-    The gap this closes: a cell at 3.600 V is under the 3.650 V that opened the contactor, so a
-    naive recovery check reads it as ""the trouble is over"" and closes back onto a charger that has
-    not changed its mind. The cell is still 50 mV above the line where charging stops.
-    ","0","test_a_cell_above_the_recovery_line_keeps_the_contactor_open","tests","2026-12-16","skipped","2026-12-16","","test_latch","",""
-"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-20.0]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-20.0]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Alarms]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[imbalanced]","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"When the BMS stops being heard, the only safe reading of the bus is a limit of zero.","3772","test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out","over the memory link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","7256","test_a_whole_run_stays_inside_its_budget[empty]","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[lossy-bus]","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"A charger that obeys nothing is stopped, and stopping it does not cost ninety operations.","3628","test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"The lower identifier goes first, which makes the table a priority list of the whole bus.","467","test_the_arbitration_table_is_in_identifier_order","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Eight on the error counter per failed send, a warning at 96, and bus-off at 256.","1","test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus","over the vcan link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"A charger that keeps a limit it has not heard again drives a cell to its ceiling.","3767","test_a_careless_charger_is_what_the_contactor_is_for","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[\x19\x01\xff-18]","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[512-the charge current cap]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Five seconds without a word and the server is back in the default session, and locked.","0","test_a_session_that_times_out_locks_the_door_behind_it","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[CONSUMER_Status]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Coming back below the ceiling is not enough: the cell has to settle and stay settled.","0","test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"The default session is where a tester arrives, and reading data works there.","0","test_a_server_answers_the_default_session_without_being_asked_twice","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","108","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_CellDetail]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[quiet-bus]","over the memory link","2026-12-16","passed","2026-12-16","","test_promises","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Limits]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Each of the seven views opens by its own address, draws a heading and runs without a script error.","491","test_every_view_opens_without_a_script_error[tests]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Asking for something the server does not have is request out of range, not silence.","0","test_an_identifier_that_does_not_exist_is_refused_with_the_right_code","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Limits]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Coming back below the ceiling is not enough: the cell has to settle and stay settled.","0","test_a_fault_is_latched_until_the_pack_is_well_inside_its_window_again","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell under its floor-values1]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[512-the charge current cap]","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"The presets are the interesting corners of the window, and each shows the limits the BMS would publish.","640","test_each_preset_of_the_law_picture_publishes_what_the_law_says[frozen-0.0-150.0-True]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"With the suppress bit set there is no response at all, which is not the same as no answer.","1","test_tester_present_can_be_told_not_to_answer","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"The other half of the same rule: a lockout is for repeated trouble, not for a bad week.","0","test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven","tests","2026-12-16","skipped","2026-12-16","","test_latch","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_CellDetail]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Asking for something the server does not have is request out of range, not silence.","1","test_an_identifier_that_does_not_exist_is_refused_with_the_right_code","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Eight on the error counter per failed send, a warning at 96, and bus-off at 256.","0","test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus","over the memory link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","1","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.475-0.5]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4-1.0]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"The limit reaches zero a hundred millivolts before the voltage that opens the contactor.","0","test_the_full_voltage_sits_below_the_ceiling_on_purpose","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.55-0.0]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[\x10\x7f-18]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Between the taper line and the full line the published charge limit comes down smoothly to zero.","943","test_dragging_the_cell_through_the_taper_lowers_the_limit_without_a_step","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Motorola and Intel put the same number in different places, which is the whole hazard.","0","test_a_signal_written_the_other_way_round_lands_in_different_bytes","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"A discharging consumer is held by the discharge limit, and the charge limit does not apply.","0","test_an_inverter_drawing_from_the_pack_obeys_the_other_limit","over the memory link","2026-12-16","passed","2026-12-16","","test_obedience","",""
-"Two panels, same fault, and the careless one is the one with the contactor operation on it.","481","test_the_silence_comparison_shows_both_chargers","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"What goes into python-can comes back out of python-can, byte for byte and identifier intact.","0","test_python_can_really_carries_the_bytes_we_think_it_does","over the memory link","2026-12-16","passed","2026-12-16","","test_links","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","103","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Alarms]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"With the suppress bit set there is no response at all, which is not the same as no answer.","0","test_tester_present_can_be_told_not_to_answer","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"A missing frame in the middle must not be stitched over: the message is broken, and says so.","0","test_a_consecutive_frame_out_of_order_is_an_error_and_not_a_guess","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"The negative response code says what was wrong, which is the difference between UDS and a shrug.","1","test_every_way_of_asking_wrongly_has_its_own_answer[\x10-19]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[257-the state of charge]","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"Each of the seven views opens by its own address, draws a heading and runs without a script error.","471","test_every_view_opens_without_a_script_error[wire]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[""\x01-19]","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"A discharging consumer is held by the discharge limit, and the charge limit does not apply.","0","test_an_inverter_drawing_from_the_pack_obeys_the_other_limit","tests","2026-12-16","skipped","2026-12-16","","test_obedience","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","1","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_CellDetail]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_CellDetail]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4-1.0]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Motorola and Intel put the same number in different places, which is the whole hazard.","1","test_a_signal_written_the_other_way_round_lands_in_different_bytes","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"A cell over its ceiling is a stored code with a status byte, readable by mask.","0","test_a_fault_in_the_pack_becomes_a_fault_code","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"A charge limit of zero is the most important number on the bus, and it means zero.","0","test_zero_means_stop_and_not_unlimited","over the memory link","2026-12-16","passed","2026-12-16","","test_obedience","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[CONSUMER_Status]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Every check is one sentence, and opening one shows the steps and the numbers behind the sentence.","641","test_the_test_list_opens_a_check_and_shows_what_it_measured","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Losing one frame in seven is survivable, and the suite reports what it cost rather than hiding it.","14509","test_a_bus_that_drops_frames_costs_amp_seconds_and_says_how_many","over the vcan link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Between the derate temperature and the maximum, both limits fall off in proportion.","0","test_a_warm_pack_is_derated_rather_than_stopped","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Whichever of the five hard faults is injected into a reading, nothing is offered either way.
-
-    The fault is put into the reading rather than waited for: filtering generated readings down to
-    the broken ones would spend most of the run proving the same fault over and over.
-    ","0","test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits","tests","2026-12-16","skipped","2026-12-16","","test_robustness","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","97","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Measurements]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Clearing codes is a diagnostic step, not a repair, and the server must not pretend otherwise.","0","test_clearing_a_code_whose_fault_is_still_there_brings_it_straight_back","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"The same margin exists on the way down, which it did not until finding BC-2.","0","test_the_discharge_limit_also_stops_short_of_its_hard_floor","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"The cell detail message sends kelvin, as plenty of real packs do; the offset undoes it.","0","test_a_temperature_in_kelvin_comes_back_in_degrees","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[259-the warmest cell]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"A reading older than half a second is not a reading, and the BMS stops rather than hopes.","0","test_a_quiet_sensor_is_not_a_safe_sensor","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Five seconds without a word and the server is back in the default session, and locked.","0","test_a_session_that_times_out_locks_the_door_behind_it","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"On a healthy bus, the limit the BMS published is the limit the charger decoded.","1","test_a_frame_that_is_sent_is_a_frame_that_arrives","over the memory link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[\x19\x01\xff-18]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[1\x01-17]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[more current than it is rated for-values3]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a pack too hot-values2]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"A workshop value cannot be written from the default session, nor before security is open.","1","test_writing_needs_the_extended_session_and_then_a_key","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Eight per failed transmission, so the thirty-second failure is the one that stops the node talking.","1562","test_the_error_counter_reaches_bus_off_at_the_number_in_the_standard","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"A limit of 900 A cannot fit, and must not come back as a small negative number.","0","test_a_value_too_big_for_its_signal_is_clipped_not_wrapped","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a pack too hot-values2]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"A discharge is a negative number in a signed signal, and comes back negative.","0","test_a_negative_current_survives_the_wire","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[top-up]","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4375-0.75]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Four seconds of calm, one bad reading, four seconds of calm is not nine seconds of calm.
-
-    The gap this closes: a recovery timer that is never reset lets a pack accumulate credit for
-    calm it had before the last fault, and closes the contactor after two bursts of calm that were
-    each too short on their own.
-    ","0","test_the_quiet_period_starts_again_every_time_the_trouble_comes_back","tests","2026-12-16","skipped","2026-12-16","","test_latch","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Alarms]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Eight on the error counter per failed send, a warning at 96, and bus-off at 256.","0","test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus","over the virtual link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Measurements]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[cold-morning]","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"A fault-code response longer than seven bytes travels as a first frame and consecutive ones.","0","test_a_long_message_is_cut_up_and_put_back_together","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"Any bytes at all get a positive response or a negative one with a code — never an exception.","254","test_the_diagnostic_server_answers_anything_without_falling_over","over the memory link","2026-12-16","passed","2026-12-16","","test_robustness","",""
-"Clearing fault codes is a diagnostic step, and the page shows exactly what it does not fix.","1506","test_a_code_whose_fault_is_still_there_comes_straight_back","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Soc]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","110","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Limits]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"The presets are the interesting corners of the window, and each shows the limits the BMS would publish.","640","test_each_preset_of_the_law_picture_publishes_what_the_law_says[sensors quiet-0.0-0.0-False]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"In Russian every view is Russian: no English paragraph is left visible behind the switch.","2557","test_the_language_switch_leaves_nothing_in_the_other_language","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"The charger written without a timeout keeps the last limit for ever, and this is how it shows.","0","test_the_careless_charger_does_exactly_the_wrong_thing","over the memory link","2026-12-16","passed","2026-12-16","","test_obedience","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Limits]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"A resting pack is offered the full rating in both directions and the contactor is closed.","526","test_the_law_picture_starts_with_the_pack_in_the_middle_of_its_window","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-0.1]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
+    ","0","test_the_published_charge_voltage_is_the_full_line_and_not_the_ceiling","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","5890","test_a_whole_run_stays_inside_its_budget[empty]","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Limits]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.5125-0.25]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell under its floor-values1]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.5125-0.25]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[257-the state of charge]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[quiet-bus]","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"Between the derate temperature and the maximum, both limits fall off in proportion.","1","test_a_warm_pack_is_derated_rather_than_stopped","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"The presets are the interesting corners of the window, and each shows the limits the BMS would publish.","628","test_each_preset_of_the_law_picture_publishes_what_the_law_says[over the ceiling-0.0-0.0-False]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","1","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_CellDetail]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Any bytes at all get a positive response or a negative one with a code — never an exception.","0","test_the_diagnostic_server_answers_anything_without_falling_over","tests","2026-12-17","skipped","2026-12-17","","test_robustness","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[259-the warmest cell]","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[cold-morning]","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell over its ceiling-values0]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"When the BMS stops being heard, the only safe reading of the bus is a limit of zero.","3533","test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out","over the virtual link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Eight on the error counter per failed send, a warning at 96, and bus-off at 256.","0","test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus","over the virtual link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","1","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Soc]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[imbalanced]","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
 "The fourth number in the frame is a voltage, and a CV charger will sit on it all day.
 
     This is the number nobody tests, because nothing visibly breaks when it is wrong: the current
@@ -203,105 +143,165 @@
     changes is where a charger parks the pack between charges. Published as the hard ceiling times
     sixteen, a constant-voltage charger holds every cell 100 mV above the line this BMS calls full
     and leaves it there for the night.
-    ","1","test_the_published_charge_voltage_is_the_full_line_and_not_the_ceiling","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"With every cell well inside its limits, the BMS asks for no reduction at all.","0","test_a_pack_in_the_middle_of_its_window_is_offered_everything","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"In the hundred millivolts below the empty line, the discharge limit is zero and not negative.
-
-    This is a narrow window — 2.500 V to 2.600 V — and the only one in the whole law where an
-    unclamped calculation can produce a negative number. A negative limit on a CAN bus does not
-    mean ""stop"": it is a signed signal, so it means whatever the reader decides it means, and one
-    reader in the wild will take the absolute value.
-    ","1","test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[1\x01-17]","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"After the trust window, silence is a limit of nothing — not the last number that was liked.","0","test_a_limit_that_has_not_been_heard_lately_means_zero","over the memory link","2026-12-16","passed","2026-12-16","","test_obedience","",""
-"Replayed over python-can's own bus, the same charge produces the same numbers.","2418","test_the_memory_link_and_python_can_agree_decision_for_decision","over the memory link","2026-12-16","passed","2026-12-16","","test_links","",""
-"Three wrong keys and the server stops answering the question for a while.","1","test_the_wrong_key_is_refused_and_counted","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Over any sequence of limits, the current is under the one in force or still ramping down to it.
-
-    A power stage cannot step to zero: when a limit drops, the most that can be asked of the
-    charger is that it is already on its way down at its full rate. Everything it draws above the
-    new limit on the way is counted, in amp-seconds, by `test_promises.py`.
-    ","0","test_a_charger_never_draws_more_than_the_last_limit_it_heard","tests","2026-12-16","skipped","2026-12-16","","test_robustness","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[257-the state of charge]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Two nodes that start at the same moment do not collide: the smaller identifier goes first.","0","test_the_lower_identifier_wins_the_bus","over the vcan link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Any bytes at all get a positive response or a negative one with a code — never an exception.","0","test_the_diagnostic_server_answers_anything_without_falling_over","tests","2026-12-16","skipped","2026-12-16","","test_robustness","",""
-"Lithium iron phosphate is not charged below zero, and the limit says zero until it is warm.","0","test_a_pack_below_freezing_is_offered_nothing_until_it_thaws","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","84","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Soc]","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"A workshop value cannot be written from the default session, nor before security is open.","0","test_writing_needs_the_extended_session_and_then_a_key","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"Over any sequence of limits, the current is under the one in force or still ramping down to it.
-
-    A power stage cannot step to zero: when a limit drops, the most that can be asked of the
-    charger is that it is already on its way down at its full rate. Everything it draws above the
-    new limit on the way is counted, in amp-seconds, by `test_promises.py`.
-    ","200","test_a_charger_never_draws_more_than_the_last_limit_it_heard","over the memory link","2026-12-16","passed","2026-12-16","","test_robustness","",""
-"Trips are forgiven only after the pack has been healthy for a while, not immediately.
-
-    The gap this closes (finding BC-1 again, from the other side): if one healthy reading forgives
-    a trip, the trip count never reaches three and the lockout is unreachable — which is exactly the
-    behaviour that measured 93 contactor operations before the lockout existed.
-    ","5","test_three_trips_in_quick_succession_reach_the_lockout","over the memory link","2026-12-16","passed","2026-12-16","","test_latch","",""
-"The presets are the interesting corners of the window, and each shows the limits the BMS would publish.","649","test_each_preset_of_the_law_picture_publishes_what_the_law_says[over the ceiling-0.0-0.0-False]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"The measurements frame carries the pack's real voltage and current, not a rounded guess.","45","test_every_frame_the_bms_sends_decodes_to_what_the_pack_was_doing","over the virtual link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","1","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.55-0.0]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"When the BMS stops being heard, the only safe reading of the bus is a limit of zero.","4638","test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out","over the vcan link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"The other half of the same rule: a lockout is for repeated trouble, not for a bad week.","1","test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven","over the memory link","2026-12-16","passed","2026-12-16","","test_latch","",""
-"A word in the search box leaves only the checks that are about it.","668","test_searching_the_test_list_narrows_it","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Slowing the publish cycle or the charger's power stage makes the bill bigger, and says by how much.","744","test_the_lateness_widget_prices_the_delay_in_amp_seconds","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[258-the fullest cell in millivolts]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"56.8 V in the charge voltage signal is 0x0238, low byte first, and it reads back as 56.8 V.","846","test_typing_a_value_into_a_signal_changes_the_bytes_on_the_wire","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Each of the seven views opens by its own address, draws a heading and runs without a script error.","460","test_every_view_opens_without_a_script_error[runs]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"A discharge is a negative number in a signed signal, and comes back negative.","0","test_a_negative_current_survives_the_wire","over the memory link","2026-12-16","passed","2026-12-16","","test_signals","",""
-"Two nodes that start at the same moment do not collide: the smaller identifier goes first.","1","test_the_lower_identifier_wins_the_bus","over the memory link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"The attempt limit is the point of seed-and-key, and the delay after it is the other point.","1356","test_three_wrong_keys_shut_the_door_for_a_while","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Three wrong keys and the server stops answering the question for a while.","0","test_the_wrong_key_is_refused_and_counted","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
+    ","0","test_the_published_charge_voltage_is_the_full_line_and_not_the_ceiling","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
 "Whichever of the five hard faults is injected into a reading, nothing is offered either way.
 
     The fault is put into the reading rather than waited for: filtering generated readings down to
     the broken ones would spend most of the run proving the same fault over and over.
-    ","330","test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits","over the memory link","2026-12-16","passed","2026-12-16","","test_robustness","",""
-"Three faults with no settled period between them lock the contactor open: finding BC-1.","0","test_the_bms_stops_re_closing_after_a_few_trips_in_a_row","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell over its ceiling-values0]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"What goes into python-can comes back out of python-can, byte for byte and identifier intact.","0","test_python_can_really_carries_the_bytes_we_think_it_does","tests","2026-12-16","skipped","2026-12-16","","test_links","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[lossy-bus]","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"The same margin exists on the way down, which it did not until finding BC-2.","0","test_the_discharge_limit_also_stops_short_of_its_hard_floor","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"A limit of 900 A cannot fit, and must not come back as a small negative number.","0","test_a_value_too_big_for_its_signal_is_clipped_not_wrapped","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[more current than it is rated for-values3]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"On a healthy bus, the limit the BMS published is the limit the charger decoded.","3","test_a_frame_that_is_sent_is_a_frame_that_arrives","over the virtual link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"The default session is where a tester arrives, and reading data works there.","0","test_a_server_answers_the_default_session_without_being_asked_twice","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"Each of the seven views opens by its own address, draws a heading and runs without a script error.","515","test_every_view_opens_without_a_script_error[tour]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"The presets are the interesting corners of the window, and each shows the limits the BMS would publish.","643","test_each_preset_of_the_law_picture_publishes_what_the_law_says[full-0.0-150.0-True]","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Seven bytes where eight are expected is an error, not six good signals and a shrug.","0","test_a_frame_of_the_wrong_length_is_refused_rather_than_guessed_at","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"The cell detail message sends kelvin, as plenty of real packs do; the offset undoes it.","0","test_a_temperature_in_kelvin_comes_back_in_degrees","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"On a healthy bus, the limit the BMS published is the limit the charger decoded.","7","test_a_frame_that_is_sent_is_a_frame_that_arrives","over the vcan link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"Between the derate temperature and the maximum, both limits fall off in proportion.","1","test_a_warm_pack_is_derated_rather_than_stopped","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Each message on the bus fills its own bytes, and no bit belongs to two signals at once.","1586","test_every_message_lays_its_signals_out_without_overlapping","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.5125-0.25]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Intel and Motorola are shown side by side, and bit zero of the value is not in the same cell.","471","test_the_sawtooth_puts_the_same_signal_in_different_places","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
+    ","267","test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits","over the memory link","2026-12-17","passed","2026-12-17","","test_robustness","",""
+"A cell over its ceiling is a stored code with a status byte, readable by mask.","0","test_a_fault_in_the_pack_becomes_a_fault_code","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[""\x01-19]","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-0.1]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"A limit of 900 A cannot fit, and must not come back as a small negative number.","0","test_a_value_too_big_for_its_signal_is_clipped_not_wrapped","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Eight on the error counter per failed send, a warning at 96, and bus-off at 256.","0","test_a_transmitter_counts_its_errors_and_takes_itself_off_the_bus","over the memory link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"A charger that obeys nothing is stopped, and stopping it does not cost ninety operations.","2878","test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4375-0.75]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Soc]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"The measurements frame carries the pack's real voltage and current, not a rounded guess.","28","test_every_frame_the_bms_sends_decodes_to_what_the_pack_was_doing","over the memory link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"A word in the search box leaves only the checks that are about it.","659","test_searching_the_test_list_narrows_it","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"A charger that keeps a limit it has not heard again drives a cell to its ceiling.","3067","test_a_careless_charger_is_what_the_contactor_is_for","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"In Russian every view is Russian: no English paragraph is left visible behind the switch.","2535","test_the_language_switch_leaves_nothing_in_the_other_language","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"The limit reaches zero a hundred millivolts before the voltage that opens the contactor.","0","test_the_full_voltage_sits_below_the_ceiling_on_purpose","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"The attempt limit is the point of seed-and-key, and the delay after it is the other point.","1345","test_three_wrong_keys_shut_the_door_for_a_while","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Slowing the publish cycle or the charger's power stage makes the bill bigger, and says by how much.","732","test_the_lateness_widget_prices_the_delay_in_amp_seconds","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"All nine runs open, each with a chart, a reason-by-reason list and the numbers the run cost.","2560","test_every_run_draws_its_chart_and_its_totals","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
 "In the hundred millivolts below the empty line, the discharge limit is zero and not negative.
 
     This is a narrow window — 2.500 V to 2.600 V — and the only one in the whole law where an
     unclamped calculation can produce a negative number. A negative limit on a CAN bus does not
     mean ""stop"": it is a signed signal, so it means whatever the reader decides it means, and one
     reader in the wild will take the absolute value.
-    ","0","test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[61840-the serial number]","over the memory link","2026-12-16","passed","2026-12-16","","test_uds","",""
-"Replayed over python-can's own bus, the same charge produces the same numbers.","0","test_the_memory_link_and_python_can_agree_decision_for_decision","tests","2026-12-16","skipped","2026-12-16","","test_links","",""
-"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Measurements]","tests","2026-12-16","skipped","2026-12-16","","test_signals","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell under its floor-values1]","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Whatever the sensors say, the two limits are between zero and the pack's rating.","0","test_a_published_limit_is_never_outside_what_the_pack_is_rated_for","tests","2026-12-16","skipped","2026-12-16","","test_robustness","",""
-"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.5125-0.25]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[hot-afternoon]","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"Recovery is automatic after the quiet period, and the error counter starts again from zero.","1","test_a_node_that_went_bus_off_comes_back_by_itself","over the memory link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
-"A charger that keeps a limit it has not heard again drives a cell to its ceiling.","0","test_a_careless_charger_is_what_the_contactor_is_for","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[empty]","tests","2026-12-16","skipped","2026-12-16","","test_promises","",""
-"Three faults with no settled period between them lock the contactor open: finding BC-1.","0","test_the_bms_stops_re_closing_after_a_few_trips_in_a_row","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Whatever it wants, the current it draws settles at the limit it last heard.","0","test_a_charger_never_asks_for_more_than_it_was_allowed","tests","2026-12-16","skipped","2026-12-16","","test_obedience","",""
-"The run where the charger keeps a stale limit is the only one whose chart shows an open contactor.","1009","test_the_careless_charger_run_is_the_one_with_the_damage_on_it","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"A missing frame in the middle must not be stitched over: the message is broken, and says so.","0","test_a_consecutive_frame_out_of_order_is_an_error_and_not_a_guess","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"All nine runs open, each with a chart, a reason-by-reason list and the numbers the run cost.","2565","test_every_run_draws_its_chart_and_its_totals","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"The limit reaches zero a hundred millivolts before the voltage that opens the contactor.","0","test_the_full_voltage_sits_below_the_ceiling_on_purpose","tests","2026-12-16","skipped","2026-12-16","","test_limits","",""
-"Cold is an absolute rule, not a derating: below zero the answer is zero.","289","test_a_pack_below_freezing_is_never_offered_charge","over the memory link","2026-12-16","passed","2026-12-16","","test_robustness","",""
-"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[sensors that have gone quiet-values4]","over the memory link","2026-12-16","passed","2026-12-16","","test_limits","",""
-"Each planted bug is a card with the line that changed and the tests that failed because of it.","654","test_the_bug_hunt_shows_every_planted_bug_and_its_catch","over the memory link","2026-12-16","passed","2026-12-16","","test_pages","",""
-"Clearing codes is a diagnostic step, not a repair, and the server must not pretend otherwise.","0","test_clearing_a_code_whose_fault_is_still_there_brings_it_straight_back","tests","2026-12-16","skipped","2026-12-16","","test_uds","",""
-"The measurements frame carries the pack's real voltage and current, not a rounded guess.","39","test_every_frame_the_bms_sends_decodes_to_what_the_pack_was_doing","over the memory link","2026-12-16","passed","2026-12-16","","test_bus_faults","",""
+    ","0","test_a_cell_between_the_empty_line_and_the_hard_floor_is_offered_nothing_rather_than_less_than_nothing","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"A discharging consumer is held by the discharge limit, and the charge limit does not apply.","0","test_an_inverter_drawing_from_the_pack_obeys_the_other_limit","tests","2026-12-17","skipped","2026-12-17","","test_obedience","",""
+"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[\x10\x7f-18]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"The other half of the same rule: a lockout is for repeated trouble, not for a bad week.","0","test_a_pack_that_behaves_for_a_minute_has_its_trips_forgiven","tests","2026-12-17","skipped","2026-12-17","","test_latch","",""
+"Both directions are ramped, but the direction that protects cells is the quicker one.","0","test_a_charger_comes_down_faster_than_it_goes_up","over the memory link","2026-12-17","passed","2026-12-17","","test_obedience","",""
+"Each of the seven views opens by its own address, draws a heading and runs without a script error.","507","test_every_view_opens_without_a_script_error[tour]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.475-0.5]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"When the BMS stops being heard, the only safe reading of the bus is a limit of zero.","3639","test_silence_is_the_one_bus_fault_that_cannot_be_ridden_out","over the vcan link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Three faults with no settled period between them lock the contactor open: finding BC-1.","0","test_the_bms_stops_re_closing_after_a_few_trips_in_a_row","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4375-0.75]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Asking for something the server does not have is request out of range, not silence.","0","test_an_identifier_that_does_not_exist_is_refused_with_the_right_code","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"A charger that keeps a limit it has not heard again drives a cell to its ceiling.","0","test_a_careless_charger_is_what_the_contactor_is_for","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"The same margin exists on the way down, which it did not until finding BC-2.","0","test_the_discharge_limit_also_stops_short_of_its_hard_floor","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Four seconds of calm, one bad reading, four seconds of calm is not nine seconds of calm.
+
+    The gap this closes: a recovery timer that is never reset lets a pack accumulate credit for
+    calm it had before the last fault, and closes the contactor after two bursts of calm that were
+    each too short on their own.
+    ","0","test_the_quiet_period_starts_again_every_time_the_trouble_comes_back","tests","2026-12-17","skipped","2026-12-17","","test_latch","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[CONSUMER_Status]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Motorola and Intel put the same number in different places, which is the whole hazard.","0","test_a_signal_written_the_other_way_round_lands_in_different_bytes","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"The same margin exists on the way down, which it did not until finding BC-2.","0","test_the_discharge_limit_also_stops_short_of_its_hard_floor","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[258-the fullest cell in millivolts]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_CellDetail]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","1","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Alarms]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-0.1]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Over a kernel vcan interface, the frames are real and the result is unchanged.","2045","test_a_real_socketcan_interface_carries_the_same_charge","over the memory link","2026-12-17","passed","2026-12-17","","test_links","",""
+"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-5.0]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","67","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Soc]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Alarms]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"On a healthy bus, the limit the BMS published is the limit the charger decoded.","3","test_a_frame_that_is_sent_is_a_frame_that_arrives","over the virtual link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Each of the seven views opens by its own address, draws a heading and runs without a script error.","456","test_every_view_opens_without_a_script_error[tests]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","84","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Alarms]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"The run where the charger keeps a stale limit is the only one whose chart shows an open contactor.","1010","test_the_careless_charger_run_is_the_one_with_the_damage_on_it","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"On a healthy bus, the limit the BMS published is the limit the charger decoded.","6","test_a_frame_that_is_sent_is_a_frame_that_arrives","over the vcan link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Between the taper line and the full line the published charge limit comes down smoothly to zero.","928","test_dragging_the_cell_through_the_taper_lowers_the_limit_without_a_step","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Over a kernel vcan interface, the frames are real and the result is unchanged.","0","test_a_real_socketcan_interface_carries_the_same_charge","tests","2026-12-17","skipped","2026-12-17","","test_links","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","1","test_every_identifier_the_server_claims_to_have_can_be_read[61840-the serial number]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[quiet-bus]","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"The measurements frame carries the pack's real voltage and current, not a rounded guess.","35","test_every_frame_the_bms_sends_decodes_to_what_the_pack_was_doing","over the virtual link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Clearing fault codes is a diagnostic step, and the page shows exactly what it does not fix.","1494","test_a_code_whose_fault_is_still_there_comes_straight_back","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Each of the seven views opens by its own address, draws a heading and runs without a script error.","481","test_every_view_opens_without_a_script_error[bugs]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","81","test_the_two_agree_on_values_nobody_would_think_to_try[CONSUMER_Status]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Every check is one sentence, and opening one shows the steps and the numbers behind the sentence.","629","test_the_test_list_opens_a_check_and_shows_what_it_measured","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Whatever it wants, the current it draws settles at the limit it last heard.","0","test_a_charger_never_asks_for_more_than_it_was_allowed","tests","2026-12-17","skipped","2026-12-17","","test_obedience","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","6552","test_a_whole_run_stays_inside_its_budget[imbalanced]","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[1\x01-17]","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"A missing frame in the middle must not be stitched over: the message is broken, and says so.","0","test_a_consecutive_frame_out_of_order_is_an_error_and_not_a_guess","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","87","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_CellDetail]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Five seconds without a word and the server is back in the default session, and locked.","1","test_a_session_that_times_out_locks_the_door_behind_it","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Cold is an absolute rule, not a derating: below zero the answer is zero.","0","test_a_pack_below_freezing_is_never_offered_charge","tests","2026-12-17","skipped","2026-12-17","","test_robustness","",""
+"With the suppress bit set there is no response at all, which is not the same as no answer.","0","test_tester_present_can_be_told_not_to_answer","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[\x19\x01\xff-18]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Five seconds without a word and the server is back in the default session, and locked.","0","test_a_session_that_times_out_locks_the_door_behind_it","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"A fault-code response longer than seven bytes travels as a first frame and consecutive ones.","0","test_a_long_message_is_cut_up_and_put_back_together","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[lossy-bus]","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"A fault clears only once the cell has come back down, not merely below the hard ceiling.
+
+    The gap this closes: a cell at 3.600 V is under the 3.650 V that opened the contactor, so a
+    naive recovery check reads it as ""the trouble is over"" and closes back onto a charger that has
+    not changed its mind. The cell is still 50 mV above the line where charging stops.
+    ","0","test_a_cell_above_the_recovery_line_keeps_the_contactor_open","tests","2026-12-17","skipped","2026-12-17","","test_latch","",""
+"Whatever it wants, the current it draws settles at the limit it last heard.","1","test_a_charger_never_asks_for_more_than_it_was_allowed","over the memory link","2026-12-17","passed","2026-12-17","","test_obedience","",""
+"Intel and Motorola are shown side by side, and bit zero of the value is not in the same cell.","469","test_the_sawtooth_puts_the_same_signal_in_different_places","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Two panels, same fault, and the careless one is the one with the contactor operation on it.","462","test_the_silence_comparison_shows_both_chargers","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"A fault-code response longer than seven bytes travels as a first frame and consecutive ones.","0","test_a_long_message_is_cut_up_and_put_back_together","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","12865","test_a_whole_run_stays_inside_its_budget[cold-morning]","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"After the trust window, silence is a limit of nothing — not the last number that was liked.","0","test_a_limit_that_has_not_been_heard_lately_means_zero","over the memory link","2026-12-17","passed","2026-12-17","","test_obedience","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[61840-the serial number]","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Two nodes that start at the same moment do not collide: the smaller identifier goes first.","0","test_the_lower_identifier_wins_the_bus","over the virtual link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"The lower identifier goes first, which makes the table a priority list of the whole bus.","461","test_the_arbitration_table_is_in_identifier_order","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Reading data needs no session and no key, which is why those identifiers are the readable ones.","740","test_the_tester_reads_the_pack_without_being_let_in","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Any bytes at all get a positive response or a negative one with a code — never an exception.","211","test_the_diagnostic_server_answers_anything_without_falling_over","over the memory link","2026-12-17","passed","2026-12-17","","test_robustness","",""
+"The measurements frame carries the pack's real voltage and current, not a rounded guess.","38","test_every_frame_the_bms_sends_decodes_to_what_the_pack_was_doing","over the vcan link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[sensors that have gone quiet-values4]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","90","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Limits]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","6395","test_a_whole_run_stays_inside_its_budget[hot-afternoon]","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Measurements]","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Three wrong keys and the server stops answering the question for a while.","0","test_the_wrong_key_is_refused_and_counted","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Whichever of the five hard faults is injected into a reading, nothing is offered either way.
+
+    The fault is put into the reading rather than waited for: filtering generated readings down to
+    the broken ones would spend most of the run proving the same fault over and over.
+    ","0","test_a_hard_fault_always_opens_the_contactor_and_zeroes_both_limits","tests","2026-12-17","skipped","2026-12-17","","test_robustness","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[257-the state of charge]","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[more current than it is rated for-values3]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Whatever the sensors say, the two limits are between zero and the pack's rating.","0","test_a_published_limit_is_never_outside_what_the_pack_is_rated_for","tests","2026-12-17","skipped","2026-12-17","","test_robustness","",""
+"The ceiling is the lower of the two: a 100 A charger cannot use a 150 A allowance.","0","test_a_charger_obeys_its_own_rating_as_well_as_the_pack_s","tests","2026-12-17","skipped","2026-12-17","","test_obedience","",""
+"Both directions are ramped, but the direction that protects cells is the quicker one.","0","test_a_charger_comes_down_faster_than_it_goes_up","tests","2026-12-17","skipped","2026-12-17","","test_obedience","",""
+"The presets are the interesting corners of the window, and each shows the limits the BMS would publish.","633","test_each_preset_of_the_law_picture_publishes_what_the_law_says[full-0.0-150.0-True]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Any one of the five hard faults stops everything: both limits go to zero and the contactor opens.","0","test_each_hard_fault_opens_the_contactor_and_publishes_zero[a cell under its floor-values1]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"A workshop value is refused from the default session, refused while locked, and accepted after the key.","1351","test_writing_needs_the_session_and_then_the_key","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"Seven bytes where eight are expected is an error, not six good signals and a shrug.","0","test_a_frame_of_the_wrong_length_is_refused_rather_than_guessed_at","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[empty]","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"A workshop value cannot be written from the default session, nor before security is open.","0","test_writing_needs_the_extended_session_and_then_a_key","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"A workshop value cannot be written from the default session, nor before security is open.","0","test_writing_needs_the_extended_session_and_then_a_key","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Recovery is automatic after the quiet period, and the error counter starts again from zero.","0","test_a_node_that_went_bus_off_comes_back_by_itself","over the memory link","2026-12-17","passed","2026-12-17","","test_bus_faults","",""
+"Four seconds of calm, one bad reading, four seconds of calm is not nine seconds of calm.
+
+    The gap this closes: a recovery timer that is never reset lets a pack accumulate credit for
+    calm it had before the last fault, and closes the contactor after two bursts of calm that were
+    each too short on their own.
+    ","1","test_the_quiet_period_starts_again_every_time_the_trouble_comes_back","over the memory link","2026-12-17","passed","2026-12-17","","test_latch","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[lossy-bus]","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_Measurements]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Below freezing the charge limit is zero, because charging a cold cell plates it with lithium.","0","test_a_cold_pack_is_not_charged_at_all[-20.0]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.55-0.0]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"A discharge is a negative number in a signed signal, and comes back negative.","0","test_a_negative_current_survives_the_wire","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"Each message encodes to the same bytes as cantools does from the published DBC.","0","test_every_message_is_laid_out_exactly_as_the_dbc_says[BMS_CellDetail]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"What goes into python-can comes back out of python-can, byte for byte and identifier intact.","0","test_python_can_really_carries_the_bytes_we_think_it_does","tests","2026-12-17","skipped","2026-12-17","","test_links","",""
+"Three faults with no settled period between them lock the contactor open: finding BC-1.","0","test_the_bms_stops_re_closing_after_a_few_trips_in_a_row","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"Over any sequence of limits, the current is under the one in force or still ramping down to it.
+
+    A power stage cannot step to zero: when a limit drops, the most that can be asked of the
+    charger is that it is already on its way down at its full rate. Everything it draws above the
+    new limit on the way is counted, in amp-seconds, by `test_promises.py`.
+    ","162","test_a_charger_never_draws_more_than_the_last_limit_it_heard","over the memory link","2026-12-17","passed","2026-12-17","","test_robustness","",""
+"A charger that obeys nothing is stopped, and stopping it does not cost ninety operations.","0","test_a_charger_that_ignores_the_limits_cannot_wear_the_contactor_out","tests","2026-12-17","skipped","2026-12-17","","test_promises","",""
+"Asking for something the server does not have is request out of range, not silence.","0","test_an_identifier_that_does_not_exist_is_refused_with_the_right_code","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Clearing codes is a diagnostic step, not a repair, and the server must not pretend otherwise.","0","test_clearing_a_code_whose_fault_is_still_there_brings_it_straight_back","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","0","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.55-0.0]","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"The cell detail message sends kelvin, as plenty of real packs do; the offset undoes it.","0","test_a_temperature_in_kelvin_comes_back_in_degrees","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Over generated values, including the extremes of every signal, the two layouts never differ.","0","test_the_two_agree_on_values_nobody_would_think_to_try[BMS_Limits]","tests","2026-12-17","skipped","2026-12-17","","test_signals","",""
+"A reading older than half a second is not a reading, and the BMS stops rather than hopes.","0","test_a_quiet_sensor_is_not_a_safe_sensor","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[""\x01-19]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"A cell over its ceiling is a stored code with a status byte, readable by mask.","0","test_a_fault_in_the_pack_becomes_a_fault_code","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Each of the seven views opens by its own address, draws a heading and runs without a script error.","455","test_every_view_opens_without_a_script_error[runs]","over the memory link","2026-12-17","passed","2026-12-17","","test_pages","",""
+"The negative response code says what was wrong, which is the difference between UDS and a shrug.","0","test_every_way_of_asking_wrongly_has_its_own_answer[\x10-19]","over the memory link","2026-12-17","passed","2026-12-17","","test_uds","",""
+"Between the taper voltage and the full voltage the limit is a straight line down to zero.","1","test_the_charge_limit_falls_in_a_straight_line_to_the_full_voltage[3.4-1.0]","over the memory link","2026-12-17","passed","2026-12-17","","test_limits","",""
+"A full pack may still be emptied: full is a reason to stop charging, not to stop working.","0","test_a_cell_at_the_full_line_ends_the_charge_but_not_the_discharge","tests","2026-12-17","skipped","2026-12-17","","test_limits","",""
+"Each data identifier answers positively and with a payload, or it should not be listed.","0","test_every_identifier_the_server_claims_to_have_can_be_read[258-the fullest cell in millivolts]","tests","2026-12-17","skipped","2026-12-17","","test_uds","",""
+"Seven bytes where eight are expected is an error, not six good signals and a shrug.","1","test_a_frame_of_the_wrong_length_is_refused_rather_than_guessed_at","over the memory link","2026-12-17","passed","2026-12-17","","test_signals","",""
+"Over a whole run, no cell is pushed past the line and the contactor is never needed.","0","test_a_whole_run_stays_inside_its_budget[top-up]","over the memory link","2026-12-17","passed","2026-12-17","","test_promises","",""
+"Cold is an absolute rule, not a derating: below zero the answer is zero.","205","test_a_pack_below_freezing_is_never_offered_charge","over the memory link","2026-12-17","passed","2026-12-17","","test_robustness","",""
